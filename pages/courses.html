@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduPulse AI | Adaptive Modules</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/css/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+  <nav class="navbar navbar-expand-lg navbar-dark shadow-sm sticky-top bg-brand">
+    <div class="container-fluid px-4">
+      <button class="btn btn-outline-light btn-sm d-lg-none me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas" aria-label="Toggle navigation">
+        <i class="bi bi-list"></i>
+      </button>
+      <a class="navbar-brand fw-bold" href="../index.html">
+        <i class="bi bi-mortarboard-fill text-warning me-2"></i>EduPulse AI
+      </a>
+      <div class="ms-auto d-flex align-items-center gap-3">
+        <span class="badge bg-warning text-dark d-none d-sm-inline-block">USTP Student Portal</span>
+        <div class="dropdown">
+          <button type="button" id="navStudentName" class="btn btn-sm btn-outline-light rounded-pill px-3 dropdown-toggle d-inline-flex align-items-center gap-2" data-bs-toggle="dropdown" aria-expanded="false">
+            <img id="navStudentAvatar" src="" alt="Student photo" class="rounded-circle object-fit-cover d-none" width="20" height="20">
+            <i id="navStudentIcon" class="bi bi-person-circle"></i>
+            <span id="navStudentLabel">Aijane Omac</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2">
+            <li>
+              <a class="dropdown-item py-2" href="settings.html">
+                <i class="bi bi-gear me-2 text-secondary"></i> Settings
+              </a>
+            </li>
+            <li><hr class="dropdown-divider my-1"></li>
+            <li>
+              <a class="dropdown-item py-2 text-danger" href="../index.html"'>
+                <i class="bi bi-box-arrow-right me-2"></i> Sign Out
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid">
+    <div class="row">
+      <aside class="col-lg-2 d-none d-lg-block bg-white border-end min-vh-100 p-3">
+        <div class="list-group list-group-flush">
+          <a href="dashboard.html" class="list-group-item list-group-item-action border-0 rounded mb-1">
+            <i class="bi bi-grid me-2"></i> Dashboard
+          </a>
+          <a href="courses.html" class="list-group-item list-group-item-action border-0 rounded mb-1 active bg-brand text-white">
+            <i class="bi bi-book me-2"></i> Adaptive Modules
+          </a>
+          <a href="schedule.html" class="list-group-item list-group-item-action border-0 rounded mb-1">
+            <i class="bi bi-calendar-event me-2"></i> Schedule
+          </a>
+          <a href="grades.html" class="list-group-item list-group-item-action border-0 rounded mb-1">
+            <i class="bi bi-bar-chart me-2"></i> Grades
+          </a>
+          <a href="settings.html" class="list-group-item list-group-item-action border-0 rounded mb-1">
+            <i class="bi bi-gear me-2"></i> Settings
+          </a>
+          <a href="../index.html"' class="list-group-item list-group-item-action border-0 rounded mt-3 text-danger">
+            <i class="bi bi-box-arrow-right me-2"></i> Sign Out
+          </a>
+        </div>
+      </aside>
+
+      <div class="offcanvas offcanvas-start d-lg-none" tabindex="-1" id="sidebarOffcanvas" aria-labelledby="sidebarOffcanvasLabel">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title fw-bold" id="sidebarOffcanvasLabel">EduPulse AI</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+          <div class="list-group list-group-flush">
+            <a href="dashboard.html" class="list-group-item list-group-item-action border-0 rounded mb-1">
+              <i class="bi bi-grid me-2"></i> Dashboard
+            </a>
+            <a href="courses.html" class="list-group-item list-group-item-action border-0 rounded mb-1 active bg-brand text-white">
+              <i class="bi bi-book me-2"></i> Adaptive Modules
+            </a>
+            <a href="schedule.html" class="list-group-item list-group-item-action border-0 rounded mb-1">
+              <i class="bi bi-calendar-event me-2"></i> Schedule
+            </a>
+            <a href="grades.html" class="list-group-item list-group-item-action border-0 rounded mb-1">
+              <i class="bi bi-bar-chart me-2"></i> Grades
+            </a>
+            <a href="settings.html" class="list-group-item list-group-item-action border-0 rounded mb-1">
+              <i class="bi bi-gear me-2"></i> Settings
+            </a>
+            <a href="../index.html"' class="list-group-item list-group-item-action border-0 rounded mt-3 text-danger">
+              <i class="bi bi-box-arrow-right me-2"></i> Sign Out
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <main class="col-lg-10 p-4">
+        <div id="focusBannerSlot"></div>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+          <div>
+            <div class="grades-eyebrow mb-1">
+              <i class="bi bi-journal-code me-1"></i> Course-Aligned Module 1-3 Learning Paths
+            </div>
+            <h1 class="h3 fw-bold mb-0">Adaptive Modules &amp; Courses</h1>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="grades.html" class="btn btn-outline-primary btn-sm fw-semibold">
+              <i class="bi bi-bar-chart me-1"></i> View Grades
+            </a>
+            <a href="schedule.html" class="btn btn-warning btn-sm fw-semibold">
+              <i class="bi bi-calendar-event me-1"></i> Study Schedule
+            </a>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-1 mb-3" id="courseFilterBar">
+          <button type="button" class="btn btn-sm btn-brand rounded-pill px-2" data-course="ALL">All Programs (14)</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2" data-course="BSIT">BSIT</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2" data-course="BSCS">BSCS</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2" data-course="BSDS">BSDS</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2" data-course="BSCE">BSCE</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2" data-course="BSEE">BSEE</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2" data-course="BSME">BSME</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2" data-course="BSECE">BSECE</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2" data-course="BS Arch">BS Arch</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2" data-course="BSAM">BSAM</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2" data-course="BS Phys">BS Phys</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2" data-course="BS Chem">BS Chem</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2" data-course="BSFT">BSFT</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2" data-course="BTLed">BTLed</button>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-2" data-course="BSEd">BSEd</button>
+        </div>
+
+        <div class="mb-4">
+          <input type="text" id="moduleSearchInput" class="form-control" placeholder="Search subject or module topic...">
+        </div>
+
+        <div id="modulesGridContainer"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Centered Floating Pop-Up for Module Study Content & 5-Item Quiz -->
+  <div id="modulePopupBackdrop" class="d-none position-fixed top-0 start-0 w-100 h-100 bg-dark bg-opacity-50" style="z-index: 1050;"></div>
+  <div id="modulePopupModal" class="d-none position-fixed top-50 start-50 translate-middle w-100 px-3" style="max-width: 720px; z-index: 1055;" role="dialog" aria-modal="true" aria-labelledby="modulePopupTitle">
+    <div class="card border-0 shadow-lg rounded-3 overflow-hidden">
+      <div class="card-header bg-brand text-white d-flex justify-content-between align-items-center py-3 px-4">
+        <div>
+          <div id="modulePopupBadge" class="small text-warning fw-semibold">MODULE LESSON</div>
+          <h2 id="modulePopupTitle" class="h6 fw-bold mb-0">Module</h2>
+        </div>
+        <button type="button" id="closeModulePopupBtn" class="btn btn-close btn-close-white" aria-label="Close"></button>
+      </div>
+      <div id="modulePopupScrollBody" class="card-body p-4" style="max-height: 75vh; overflow-y: auto;">
+        <p id="modulePopupMeta" class="small text-muted mb-3"></p>
+        <div id="modulePopupContentArea"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      const PROFILE_STORAGE_KEY = "edupulse_student_profile_v2";
+      const COURSES_STORAGE_KEY = "edupulse_14courses_modules_v8";
+      const GRADES_STORAGE_KEY = "edupulse_grades_standing_v1";
+      const SCHEDULE_STORAGE_KEY = "edupulse_schedule_tasks_v1";
+
+      function syncNavbarProfile() {
+        try {
+          const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+          if (!raw) return;
+          const profile = JSON.parse(raw);
+          const fullName = (profile?.fullName || "Aijane Omac").trim();
+          const photoDataUrl = profile?.photoDataUrl || "";
+          const labelEl = document.getElementById("navStudentLabel");
+          const navImg = document.getElementById("navStudentAvatar");
+          const navIcon = document.getElementById("navStudentIcon");
+          if (labelEl) labelEl.textContent = fullName;
+          if (navImg && navIcon && typeof photoDataUrl === "string" && photoDataUrl.startsWith("data:image/")) {
+            navImg.src = photoDataUrl;
+            navImg.classList.remove("d-none");
+            navIcon.classList.add("d-none");
+          }
+        } catch (e) {}
+      }
+
+      function buildCourseSpecificQuiz5(courseCode, subjectName, moduleNum, topicTitle, difficulty) {
+        return [
+          {
+            q: "1. [" + courseCode + " • " + moduleNum + "] Which focus best matches \"" + topicTitle + "\" in " + subjectName + "?",
+            options: [
+              "Applying " + difficulty.toLowerCase() + " principles of " + topicTitle + " accurately",
+              "Ignoring course context and guessing randomly",
+              "Treating unrelated topics as identical"
+            ],
+            correct: 0
+          },
+          {
+            q: "2. [" + courseCode + " • " + moduleNum + "] In " + subjectName + ", why is understanding \"" + topicTitle + "\" important?",
+            options: [
+              "It builds domain competence and prepares for higher-level tasks",
+              "It has no connection to " + courseCode + " coursework",
+              "It replaces all problem-solving practice"
+            ],
+            correct: 0
+          },
+          {
+            q: "3. [" + courseCode + " • " + moduleNum + "] What is a smart practice habit for " + topicTitle + "?",
+            options: [
+              "Working through structured examples and checking each step",
+              "Skipping step verification to finish faster",
+              "Avoiding review after getting an answer wrong"
+            ],
+            correct: 0
+          },
+          {
+            q: "4. [" + courseCode + " • " + moduleNum + "] When studying " + subjectName + " (" + topicTitle + "), what should you watch out for?",
+            options: [
+              "Common edge cases, constraints, or overlooked assumptions",
+              "Ignoring input limits or boundary conditions",
+              "Skipping verification before finishing"
+            ],
+            correct: 0
+          },
+          {
+            q: "5. [" + courseCode + " • " + moduleNum + "] How does your score on \"" + topicTitle + "\" update your EduPulse AI record?",
+            options: [
+              "Updates mastery and Grades, and schedules remedial review if below 80%",
+              "Resets all other courses to zero",
+              "Logs you out of the portal"
+            ],
+            correct: 0
+          }
+        ];
+      }
+
+      function createCourseLesson(courseCode, courseTitle, subjectName, moduleNum, difficulty, topicTitle) {
+        return {
+          overview:
+            courseCode + " (" + courseTitle + ") — " + moduleNum + " covers \"" + topicTitle +
+            "\" under " + subjectName + " (" + difficulty + " level). Focus on how this topic is applied within your program.",
+          keyPoints: [
+            courseCode + " Core Focus: Master the rules, structure, and terminology of " + topicTitle + " in " + subjectName + ".",
+            "Practical Application: See how " + topicTitle + " supports real tasks and lab/problem exercises for " + courseCode + ".",
+            "Quality Check: Verify accuracy and constraints before moving on to the next module."
+          ],
+          exampleNote:
+            courseCode + " Walkthrough (" + topicTitle + "): Break down a clear example step by step, verify why each step is valid in " +
+            subjectName + ", and test how changing an input affects the outcome.",
+          aiTip:
+            "Target 80% or higher on the 5-item " + moduleNum + " quiz for " + courseCode + ". Scores under 80% automatically add an AI remedial reminder to your Schedule."
+        };
+      }
+
+      function buildModulesForCourse(prefix, courseCode, courseTitle, subjectName, m1, m2, m3) {
+        return [
+          {
+            id: prefix + "_m1",
+            title: "Module 1: " + m1.topic,
+            subject: subjectName,
+            difficulty: "Foundational",
+            mastery: m1.mastery,
+            lesson: createCourseLesson(courseCode, courseTitle, subjectName, "Module 1", "Foundational", m1.topic),
+            quiz: buildCourseSpecificQuiz5(courseCode, subjectName, "Module 1", m1.topic, "Foundational")
+          },
+          {
+            id: prefix + "_m2",
+            title: "Module 2: " + m2.topic,
+            subject: subjectName,
+            difficulty: "Intermediate",
+            mastery: m2.mastery,
+            lesson: createCourseLesson(courseCode, courseTitle, subjectName, "Module 2", "Intermediate", m2.topic),
+            quiz: buildCourseSpecificQuiz5(courseCode, subjectName, "Module 2", m2.topic, "Intermediate")
+          },
+          {
+            id: prefix + "_m3",
+            title: "Module 3: " + m3.topic,
+            subject: subjectName,
+            difficulty: "Advanced",
+            mastery: m3.mastery,
+            lesson: createCourseLesson(courseCode, courseTitle, subjectName, "Module 3", "Advanced", m3.topic),
+            quiz: buildCourseSpecificQuiz5(courseCode, subjectName, "Module 3", m3.topic, "Advanced")
+          }
+        ];
+      }
+
+      const defaultCourses = [
+        { code: "BSIT", title: "BS Information Technology", subject: "Data Structures & Algorithms", modules: buildModulesForCourse("bsit", "BSIT", "BS Information Technology", "Data Structures & Algorithms", { topic: "Arrays, Linked Lists & Big-O Complexity", mastery: 65 }, { topic: "Stacks, Queues & Recursive Problem Solving", mastery: 45 }, { topic: "Binary Search Trees, Heaps & Graph Traversal", mastery: 20 }) },
+        { code: "BSCS", title: "BS Computer Science", subject: "Information Management", modules: buildModulesForCourse("bscs", "BSCS", "BS Computer Science", "Information Management", { topic: "Entity-Relationship Modeling & Normalization", mastery: 100 }, { topic: "Relational Algebra & Complex SQL Joins", mastery: 82 }, { topic: "Transaction Concurrency, ACID & Indexing", mastery: 40 }) },
+        { code: "BSDS", title: "BS Data Science", subject: "Web Systems & Technologies", modules: buildModulesForCourse("bsds", "BSDS", "BS Data Science", "Web Systems & Technologies", { topic: "Structured Data & Web API Foundations", mastery: 90 }, { topic: "Statistical Modeling & Validation", mastery: 74 }, { topic: "Interactive Dashboards & Analytics", mastery: 55 }) },
+        { code: "BSCE", title: "BS Civil Engineering", subject: "Engineering Mechanics", modules: buildModulesForCourse("bsce", "BSCE", "BS Civil Engineering", "Engineering Mechanics", { topic: "Force Systems & Static Equilibrium", mastery: 85 }, { topic: "Stress, Strain & Axial Deformation", mastery: 70 }, { topic: "Beams, Frames & Structural Load Paths", mastery: 48 }) },
+        { code: "BSEE", title: "BS Electrical Engineering", subject: "Circuit & Power Systems", modules: buildModulesForCourse("bsee", "BSEE", "BS Electrical Engineering", "Circuit & Power Systems", { topic: "DC/AC Circuits & Nodal Analysis", mastery: 88 }, { topic: "Transformers & Three-Phase Systems", mastery: 72 }, { topic: "Protection Relays & Grid Stability", mastery: 50 }) },
+        { code: "BSME", title: "BS Mechanical Engineering", subject: "Thermo-Fluids & Machine Design", modules: buildModulesForCourse("bsme", "BSME", "BS Mechanical Engineering", "Thermo-Fluids & Machine Design", { topic: "Thermodynamics & Heat Transfer", mastery: 86 }, { topic: "Fluid Mechanics & Pipe Networks", mastery: 75 }, { topic: "Kinematics & Mechanical Elements", mastery: 42 }) },
+        { code: "BSECE", title: "BS Electronics Engineering", subject: "Electronics & Communications", modules: buildModulesForCourse("bsece", "BSECE", "BS Electronics Engineering", "Electronics & Communications", { topic: "Semiconductor Devices & Op-Amps", mastery: 92 }, { topic: "Digital Logic & Microcontrollers", mastery: 78 }, { topic: "Signal Modulation & Wireless Links", mastery: 60 }) },
+        { code: "BS Arch", title: "BS Architecture", subject: "Architectural Design & Theory", modules: buildModulesForCourse("bsarch", "BS Arch", "BS Architecture", "Architectural Design & Theory", { topic: "Spatial Composition & Drafting", mastery: 94 }, { topic: "Tropical Design & Building Systems", mastery: 80 }, { topic: "Urban Planning & Heritage Context", mastery: 52 }) },
+        { code: "BSAM", title: "BS Applied Mathematics", subject: "Linear Algebra & Differential Equations", modules: buildModulesForCourse("bsam", "BSAM", "BS Applied Mathematics", "Linear Algebra & Differential Equations", { topic: "Matrices, Vectors & Eigenvalues", mastery: 87 }, { topic: "Ordinary Differential Equations", mastery: 73 }, { topic: "Numerical Methods & Optimization", mastery: 46 }) },
+        { code: "BS Phys", title: "BS Applied Physics", subject: "Mechanics, Waves & Optics", modules: buildModulesForCourse("bsphys", "BS Phys", "BS Applied Physics", "Mechanics, Waves & Optics", { topic: "Newtonian Mechanics & Waves", mastery: 89 }, { topic: "Electromagnetism & Physical Optics", mastery: 76 }, { topic: "Quantum & Solid State Foundations", mastery: 44 }) },
+        { code: "BS Chem", title: "BS Applied Chemistry", subject: "Analytical & Organic Chemistry", modules: buildModulesForCourse("bschem", "BS Chem", "BS Applied Chemistry", "Analytical & Organic Chemistry", { topic: "Chemical Equilibrium & Stoichiometry", mastery: 88 }, { topic: "Organic Synthesis & Mechanisms", mastery: 74 }, { topic: "Instrumental & Analytical Methods", mastery: 50 }) },
+        { code: "BSFT", title: "BS Food Technology", subject: "Food Safety & Processing", modules: buildModulesForCourse("bsft", "BSFT", "BS Food Technology", "Food Safety & Processing", { topic: "Food Microbiology & Sanitation", mastery: 91 }, { topic: "Thermal Processing & Preservation", mastery: 77 }, { topic: "Quality Assurance & Product Dev", mastery: 58 }) },
+        { code: "BTLed", title: "Bachelor of Technology and Livelihood Education", subject: "TVL Pedagogy & Industrial Arts", modules: buildModulesForCourse("btled", "BTLed", "Bachelor of Technology and Livelihood Education", "TVL Pedagogy & Industrial Arts", { topic: "Competency-Based Instructional Design", mastery: 93 }, { topic: "Technical Lab & Workshop Systems", mastery: 81 }, { topic: "Performance Assessment & Rubrics", mastery: 62 }) },
+        { code: "BSEd", title: "Bachelor of Secondary Education", subject: "Curriculum & Educational Technology", modules: buildModulesForCourse("bsed", "BSEd", "Bachelor of Secondary Education", "Curriculum & Educational Technology", { topic: "Learner Development & Pedagogy", mastery: 95 }, { topic: "Adaptive Learning & Assessment", mastery: 79 }, { topic: "Teaching Internship & Reflection", mastery: 64 }) }
+      ];
+
+      function getDifficultyButtonClass(difficulty) {
+        if (difficulty === "Foundational") return "btn btn-brand fw-semibold w-100 py-2 mb-2";
+        if (difficulty === "Intermediate") return "btn btn-warning fw-semibold w-100 py-2 mb-2";
+        return "btn btn-success text-white fw-semibold w-100 py-2 mb-2";
+      }
+
+      function loadCourses() {
+        try {
+          const raw = localStorage.getItem(COURSES_STORAGE_KEY);
+          if (!raw) {
+            localStorage.setItem(COURSES_STORAGE_KEY, JSON.stringify(defaultCourses));
+            return JSON.parse(JSON.stringify(defaultCourses));
+          }
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length === 14) return parsed;
+        } catch (e) {}
+        localStorage.setItem(COURSES_STORAGE_KEY, JSON.stringify(defaultCourses));
+        return JSON.parse(JSON.stringify(defaultCourses));
+      }
+
+      function saveCourses(list) {
+        localStorage.setItem(COURSES_STORAGE_KEY, JSON.stringify(list));
+      }
+
+      function syncToGradesAndSchedule(subjectName, pct) {
+        try {
+          const rawG = localStorage.getItem(GRADES_STORAGE_KEY);
+          let grades = rawG ? JSON.parse(rawG) : [];
+          if (!Array.isArray(grades)) grades = [];
+          const match = grades.find(function (g) {
+            return String(g.subject).toLowerCase() === String(subjectName).toLowerCase();
+          });
+          if (match) {
+            match.quizAverage = pct;
+          } else {
+            grades.push({ id: "sub_" + Date.now(), subject: subjectName, quizAverage: pct, units: 3 });
+          }
+          localStorage.setItem(GRADES_STORAGE_KEY, JSON.stringify(grades));
+        } catch (e) {}
+
+        if (pct < 80) {
+          try {
+            const rawS = localStorage.getItem(SCHEDULE_STORAGE_KEY);
+            const tasks = rawS ? JSON.parse(rawS) : [];
+            const now = new Date();
+            const tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+            const dateLabel = tomorrow.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) + " • 3:00 PM";
+            const activityText = "AI Remedial Review (" + pct + "% Quiz Avg)";
+            const exists = Array.isArray(tasks) && tasks.some(function (t) {
+              return t.subject === subjectName && t.activity === activityText && t.status === "Upcoming";
+            });
+            if (!exists && Array.isArray(tasks)) {
+              tasks.unshift({ id: "crs_rem_" + Date.now(), dateTime: dateLabel, subject: subjectName, activity: activityText, priority: "High", status: "Upcoming" });
+              localStorage.setItem(SCHEDULE_STORAGE_KEY, JSON.stringify(tasks));
+            }
+          } catch (e) {}
+        }
+      }
+
+      let courses = loadCourses();
+      let selectedCourseCode = "ALL";
+
+      function closeModulePopup() {
+        document.getElementById("modulePopupModal")?.classList.add("d-none");
+        document.getElementById("modulePopupBackdrop")?.classList.add("d-none");
+      }
+
+      function showPopupShell() {
+        const backdrop = document.getElementById("modulePopupBackdrop");
+        const modal = document.getElementById("modulePopupModal");
+        const scrollBody = document.getElementById("modulePopupScrollBody");
+        if (scrollBody) scrollBody.scrollTop = 0;
+        if (backdrop) backdrop.classList.remove("d-none");
+        if (modal) modal.classList.remove("d-none");
+      }
+
+      function openModuleStudyPopup(courseObj, modObj) {
+        const badgeEl = document.getElementById("modulePopupBadge");
+        const titleEl = document.getElementById("modulePopupTitle");
+        const metaEl = document.getElementById("modulePopupMeta");
+        const contentArea = document.getElementById("modulePopupContentArea");
+        if (!titleEl || !metaEl || !contentArea) return;
+
+        const lesson = modObj.lesson || createCourseLesson(courseObj.code, courseObj.title, courseObj.subject, "Module", modObj.difficulty, modObj.title);
+        if (badgeEl) badgeEl.textContent = courseObj.code + " • MODULE STUDY CONTENT";
+        titleEl.textContent = modObj.title;
+        metaEl.textContent = courseObj.code + " • " + courseObj.subject + " • " + modObj.difficulty + " • Mastery: " + modObj.mastery + "%";
+
+        contentArea.innerHTML = "";
+
+        const overviewBox = document.createElement("div");
+        overviewBox.className = "mb-3";
+        const ovTitle = document.createElement("h3");
+        ovTitle.className = "h6 fw-bold text-brand mb-1";
+        ovTitle.textContent = "Lesson Overview";
+        const ovText = document.createElement("p");
+        ovText.className = "small mb-0";
+        ovText.textContent = lesson.overview;
+        overviewBox.appendChild(ovTitle);
+        overviewBox.appendChild(ovText);
+        contentArea.appendChild(overviewBox);
+
+        const pointsBox = document.createElement("div");
+        pointsBox.className = "mb-3";
+        const ptTitle = document.createElement("h3");
+        ptTitle.className = "h6 fw-bold text-brand mb-2";
+        ptTitle.textContent = "Key Study Points";
+        pointsBox.appendChild(ptTitle);
+
+        const list = document.createElement("ul");
+        list.className = "list-group list-group-flush";
+        lesson.keyPoints.forEach(function (pt) {
+          const li = document.createElement("li");
+          li.className = "list-group-item px-0 py-2 small";
+          li.textContent = pt;
+          list.appendChild(li);
+        });
+        pointsBox.appendChild(list);
+        contentArea.appendChild(pointsBox);
+
+        const exBox = document.createElement("div");
+        exBox.className = "alert alert-light border small mb-3";
+        const exStrong = document.createElement("strong");
+        exStrong.className = "text-brand d-block mb-1";
+        exStrong.textContent = "Guided Walkthrough";
+        exBox.appendChild(exStrong);
+        exBox.appendChild(document.createTextNode(lesson.exampleNote));
+        contentArea.appendChild(exBox);
+
+        const tipBox = document.createElement("div");
+        tipBox.className = "alert alert-warning small mb-4";
+        const tipStrong = document.createElement("strong");
+        tipStrong.textContent = "AI Mastery Note: ";
+        tipBox.appendChild(tipStrong);
+        tipBox.appendChild(document.createTextNode(lesson.aiTip));
+        contentArea.appendChild(tipBox);
+
+        const btnRow = document.createElement("div");
+        btnRow.className = "d-flex flex-wrap justify-content-end gap-2";
+
+        const closeBtn = document.createElement("button");
+        closeBtn.type = "button";
+        closeBtn.className = "btn btn-sm btn-outline-secondary";
+        closeBtn.textContent = "Close";
+        closeBtn.addEventListener("click", closeModulePopup);
+
+        const toQuizBtn = document.createElement("button");
+        toQuizBtn.type = "button";
+        toQuizBtn.className = "btn btn-sm btn-brand fw-semibold px-3";
+        toQuizBtn.textContent = "Proceed to Quiz (5 Items)";
+        toQuizBtn.addEventListener("click", function () {
+          openModuleQuizPopup(courseObj, modObj);
+        });
+
+        btnRow.appendChild(closeBtn);
+        btnRow.appendChild(toQuizBtn);
+        contentArea.appendChild(btnRow);
+
+        showPopupShell();
+      }
+
+      function openModuleQuizPopup(courseObj, modObj) {
+        const badgeEl = document.getElementById("modulePopupBadge");
+        const titleEl = document.getElementById("modulePopupTitle");
+        const metaEl = document.getElementById("modulePopupMeta");
+        const contentArea = document.getElementById("modulePopupContentArea");
+        const scrollBody = document.getElementById("modulePopupScrollBody");
+        if (!titleEl || !metaEl || !contentArea) return;
+
+        const qList = Array.isArray(modObj.quiz) && modObj.quiz.length === 5
+          ? modObj.quiz
+          : buildCourseSpecificQuiz5(courseObj.code, courseObj.subject, "Module", modObj.title, modObj.difficulty);
+
+        if (badgeEl) badgeEl.textContent = courseObj.code + " • MODULE QUIZ (5 ITEMS)";
+        titleEl.textContent = modObj.title + " — Quiz";
+        metaEl.textContent = courseObj.code + " • " + courseObj.subject + " • " + modObj.difficulty + " • Mastery: " + modObj.mastery + "%";
+
+        contentArea.innerHTML = "";
+
+        const form = document.createElement("form");
+        qList.forEach(function (item, qIndex) {
+          const group = document.createElement("div");
+          group.className = "mb-3 pb-2 border-bottom";
+
+          const qHead = document.createElement("div");
+          qHead.className = "fw-semibold small mb-2";
+          qHead.textContent = item.q;
+          group.appendChild(qHead);
+
+          item.options.forEach(function (optLabel, oIndex) {
+            const wrap = document.createElement("div");
+            wrap.className = "form-check mb-1";
+
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.className = "form-check-input";
+            input.name = modObj.id + "_q_" + qIndex;
+            input.id = modObj.id + "_q_" + qIndex + "_opt_" + oIndex;
+            input.value = String(oIndex);
+            input.required = true;
+
+            const label = document.createElement("label");
+            label.className = "form-check-label small";
+            label.setAttribute("for", input.id);
+            label.textContent = optLabel;
+
+            wrap.appendChild(input);
+            wrap.appendChild(label);
+            group.appendChild(wrap);
+          });
+
+          form.appendChild(group);
+        });
+
+        const footerActions = document.createElement("div");
+        footerActions.className = "d-flex flex-wrap justify-content-end gap-2 pt-1";
+
+        const backStudyBtn = document.createElement("button");
+        backStudyBtn.type = "button";
+        backStudyBtn.className = "btn btn-sm btn-outline-secondary";
+        backStudyBtn.textContent = "Back to Module Content";
+        backStudyBtn.addEventListener("click", function () {
+          openModuleStudyPopup(courseObj, modObj);
+        });
+
+        const submitBtn = document.createElement("button");
+        submitBtn.type = "submit";
+        submitBtn.className = "btn btn-brand btn-sm fw-semibold px-4";
+        submitBtn.textContent = "Submit Quiz";
+
+        footerActions.appendChild(backStudyBtn);
+        footerActions.appendChild(submitBtn);
+        form.appendChild(footerActions);
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          let scoreCount = 0;
+          qList.forEach(function (item, qIndex) {
+            const chosen = form.querySelector('input[name="' + modObj.id + "_q_" + qIndex + '"]:checked');
+            if (chosen && Number(chosen.value) === item.correct) scoreCount++;
+          });
+
+          const nextPct = Math.round((scoreCount / qList.length) * 100);
+          modObj.mastery = nextPct;
+          saveCourses(courses);
+          syncToGradesAndSchedule(courseObj.subject, nextPct);
+          renderModulesDisplay();
+
+          metaEl.textContent =
+            "Score: " + scoreCount + "/" + qList.length + " (" + nextPct + "% mastery) for " +
+            courseObj.code + " (" + courseObj.subject + "). Synced to Grades" +
+            (nextPct < 80 ? " and added a remedial reminder to Schedule." : ".");
+          if (scrollBody) scrollBody.scrollTop = 0;
+        });
+
+        contentArea.appendChild(form);
+        showPopupShell();
+      }
+
+      function renderModulesDisplay() {
+        const container = document.getElementById("modulesGridContainer");
+        if (!container) return;
+
+        const searchQuery = (document.getElementById("moduleSearchInput")?.value || "").trim().toLowerCase();
+
+        const filteredCourses = courses
+          .filter(function (c) {
+            return selectedCourseCode === "ALL" || c.code === selectedCourseCode;
+          })
+          .map(function (c) {
+            const matchedMods = c.modules.filter(function (m) {
+              if (!searchQuery) return true;
+              return (
+                c.code.toLowerCase().includes(searchQuery) ||
+                c.title.toLowerCase().includes(searchQuery) ||
+                c.subject.toLowerCase().includes(searchQuery) ||
+                m.title.toLowerCase().includes(searchQuery) ||
+                m.difficulty.toLowerCase().includes(searchQuery)
+              );
+            });
+            return Object.assign({}, c, { modules: matchedMods });
+          })
+          .filter(function (c) {
+            return c.modules.length > 0;
+          });
+
+        container.innerHTML = "";
+
+        if (filteredCourses.length === 0) {
+          const emptyCard = document.createElement("div");
+          emptyCard.className = "card border-0 shadow-sm rounded-3 p-4 text-center text-muted";
+          emptyCard.textContent = "No matching modules found.";
+          container.appendChild(emptyCard);
+          return;
+        }
+
+        filteredCourses.forEach(function (courseObj) {
+          const row = document.createElement("div");
+          row.className = "row g-4 mb-4";
+
+          courseObj.modules.forEach(function (modObj) {
+            const pct = Number(modObj.mastery) || 0;
+
+            const col = document.createElement("div");
+            col.className = "col-md-6 col-lg-4";
+
+            const card = document.createElement("div");
+            card.className = "card border-0 shadow-sm rounded-3 h-100";
+
+            const body = document.createElement("div");
+            body.className = "card-body p-4 d-flex flex-column";
+
+            const mTitle = document.createElement("h2");
+            mTitle.className = "h5 fw-bold text-brand mb-3";
+            mTitle.textContent = modObj.title;
+
+            const pillWrap = document.createElement("div");
+            pillWrap.className = "mb-3";
+            const pill = document.createElement("span");
+            pill.className = "badge bg-light text-dark border fw-normal px-2 py-1";
+            const icon = document.createElement("i");
+            icon.className = "bi bi-book me-1";
+            pill.appendChild(icon);
+            pill.appendChild(document.createTextNode(courseObj.subject));
+            pillWrap.appendChild(pill);
+
+            const diffLine = document.createElement("div");
+            diffLine.className = "small mb-3";
+            diffLine.appendChild(document.createTextNode("Adaptive Difficulty: "));
+            const diffStrong = document.createElement("strong");
+            if (modObj.difficulty === "Foundational") {
+              diffStrong.className = "text-primary";
+            } else if (modObj.difficulty === "Intermediate") {
+              diffStrong.className = "text-warning";
+            } else {
+              diffStrong.className = "text-success";
+            }
+            diffStrong.textContent = modObj.difficulty;
+            diffLine.appendChild(diffStrong);
+
+            const progTop = document.createElement("div");
+            progTop.className = "d-flex justify-content-between small text-muted mb-1 mt-auto";
+            progTop.appendChild(document.createTextNode("Mastery Progress"));
+            const pctLabel = document.createElement("span");
+            pctLabel.textContent = pct + "%";
+            progTop.appendChild(pctLabel);
+
+            const progWrap = document.createElement("div");
+            progWrap.className = "progress progress-bar-compact mb-3";
+            const progBar = document.createElement("div");
+            progBar.className = pct >= 80
+              ? "progress-bar bg-primary"
+              : (pct >= 45 ? "progress-bar bg-warning" : "progress-bar bg-success");
+            progBar.style.width = pct + "%";
+            progWrap.appendChild(progBar);
+
+            const openBtn = document.createElement("button");
+            openBtn.type = "button";
+            openBtn.className = getDifficultyButtonClass(modObj.difficulty);
+            openBtn.textContent = "Open Module";
+            openBtn.addEventListener("click", function () {
+              openModuleStudyPopup(courseObj, modObj);
+            });
+
+            const quizBtn = document.createElement("button");
+            quizBtn.type = "button";
+            quizBtn.className = "btn btn-outline-secondary fw-semibold w-100 py-2";
+            quizBtn.textContent = "Take Quiz (5 Items)";
+            quizBtn.addEventListener("click", function () {
+              openModuleQuizPopup(courseObj, modObj);
+            });
+
+            body.appendChild(mTitle);
+            body.appendChild(pillWrap);
+            body.appendChild(diffLine);
+            body.appendChild(progTop);
+            body.appendChild(progWrap);
+            body.appendChild(openBtn);
+            body.appendChild(quizBtn);
+
+            card.appendChild(body);
+            col.appendChild(card);
+            row.appendChild(col);
+          });
+
+          container.appendChild(row);
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        syncNavbarProfile();
+
+        const params = new URLSearchParams(window.location.search);
+        const focusSubject = (params.get("focus") || "").trim();
+        const searchInput = document.getElementById("moduleSearchInput");
+        const filterBtns = document.querySelectorAll("#courseFilterBar [data-course]");
+        const closeBtn = document.getElementById("closeModulePopupBtn");
+        const backdrop = document.getElementById("modulePopupBackdrop");
+
+        if (focusSubject) {
+          const slot = document.getElementById("focusBannerSlot");
+          if (slot) {
+            const alertDiv = document.createElement("div");
+            alertDiv.className = "alert alert-warning d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4";
+
+            const msg = document.createElement("div");
+            const strong = document.createElement("strong");
+            strong.textContent = "Schedule Study Focus: ";
+            msg.appendChild(strong);
+            msg.appendChild(document.createTextNode(focusSubject));
+
+            const backLink = document.createElement("a");
+            backLink.href = "schedule.html";
+            backLink.className = "btn btn-sm btn-dark";
+            backLink.textContent = "Back to Schedule";
+
+            alertDiv.appendChild(msg);
+            alertDiv.appendChild(backLink);
+            slot.appendChild(alertDiv);
+          }
+
+          if (searchInput) searchInput.value = focusSubject;
+        }
+
+        filterBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            selectedCourseCode = btn.getAttribute("data-course") || "ALL";
+            filterBtns.forEach(function (b) {
+              b.className = b === btn
+                ? "btn btn-sm btn-brand rounded-pill px-2"
+                : "btn btn-sm btn-outline-secondary rounded-pill px-2";
+            });
+            renderModulesDisplay();
+          });
+        });
+
+        if (searchInput) {
+          searchInput.addEventListener("input", renderModulesDisplay);
+        }
+
+        if (closeBtn) closeBtn.addEventListener("click", closeModulePopup);
+        if (backdrop) backdrop.addEventListener("click", closeModulePopup);
+
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") closeModulePopup();
+        });
+
+        renderModulesDisplay();
+      });
+    })();
+  </script>
+</body>
+</html>

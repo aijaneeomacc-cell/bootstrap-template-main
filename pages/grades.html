@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduPulse AI | Grades</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/css/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <nav class="navbar navbar-expand-lg navbar-dark shadow-sm sticky-top bg-brand">
+    <div class="container-fluid px-4">
+      <button class="btn btn-outline-light btn-sm d-lg-none me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas" aria-label="Toggle navigation">
+        <i class="bi bi-list"></i>
+      </button>
+      <a class="navbar-brand fw-bold" href="../index.html">
+        <i class="bi bi-mortarboard-fill text-warning me-2"></i>EduPulse AI
+      </a>
+      <div class="ms-auto d-flex align-items-center gap-3">
+        <span class="badge bg-warning text-dark d-none d-sm-inline-block">USTP Student Portal</span>
+        <div class="dropdown">
+  <button type="button" id="navStudentName" class="btn btn-sm btn-outline-light rounded-pill px-3 dropdown-toggle d-inline-flex align-items-center gap-2" data-bs-toggle="dropdown" aria-expanded="false">
+    <img id="navStudentAvatar" src="" alt="Student photo" class="rounded-circle object-fit-cover d-none" width="20" height="20">
+    <i id="navStudentIcon" class="bi bi-person-circle"></i>
+    <span id="navStudentLabel">Aijane Omac</span>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2">
+    <li>
+      <a class="dropdown-item py-2" href="settings.html">
+        <i class="bi bi-gear me-2 text-secondary"></i> Settings
+      </a>
+    </li>
+    <li><hr class="dropdown-divider my-1"></li>
+    <li>
+      <a class="dropdown-item py-2 text-danger" href="../index.html"'>
+        <i class="bi bi-box-arrow-right me-2"></i> Sign Out
+      </a>
+    </li>
+  </ul>
+</div>
+        </span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid">
+    <div class="row">
+      <aside class="col-lg-2 d-none d-lg-block bg-white border-end min-vh-100 p-3">
+        <div class="list-group list-group-flush">
+          <a href="dashboard.html" class="list-group-item list-group-item-action border-0 rounded mb-1">
+            <i class="bi bi-grid me-2"></i> Dashboard
+          </a>
+          <a href="courses.html" class="list-group-item list-group-item-action border-0 rounded mb-1">
+            <i class="bi bi-book me-2"></i> Adaptive Modules
+          </a>
+          <a href="schedule.html" class="list-group-item list-group-item-action border-0 rounded mb-1">
+            <i class="bi bi-calendar-event me-2"></i> Schedule
+          </a>
+          <a href="grades.html" class="list-group-item list-group-item-action border-0 rounded mb-1 active bg-brand text-white">
+            <i class="bi bi-bar-chart me-2"></i> Grades
+          </a>
+          <a href="settings.html" class="list-group-item list-group-item-action border-0 rounded mb-1">
+            <i class="bi bi-gear me-2"></i> Settings
+          </a>
+          <a href="../index.html"' class="list-group-item list-group-item-action border-0 rounded mt-3 text-danger">
+            <i class="bi bi-box-arrow-right me-2"></i> Sign Out
+          </a>
+        </div>
+      </aside>
+
+      <div class="offcanvas offcanvas-start d-lg-none" tabindex="-1" id="sidebarOffcanvas" aria-labelledby="sidebarOffcanvasLabel">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title fw-bold" id="sidebarOffcanvasLabel">EduPulse AI</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+          <div class="list-group list-group-flush">
+            <a href="dashboard.html" class="list-group-item list-group-item-action border-0 rounded mb-1">
+              <i class="bi bi-grid me-2"></i> Dashboard
+            </a>
+            <a href="courses.html" class="list-group-item list-group-item-action border-0 rounded mb-1">
+              <i class="bi bi-book me-2"></i> Adaptive Modules
+            </a>
+            <a href="schedule.html" class="list-group-item list-group-item-action border-0 rounded mb-1">
+              <i class="bi bi-calendar-event me-2"></i> Schedule
+            </a>
+            <a href="grades.html" class="list-group-item list-group-item-action border-0 rounded mb-1 active bg-brand text-white">
+              <i class="bi bi-bar-chart me-2"></i> Grades
+            </a>
+            <a href="settings.html" class="list-group-item list-group-item-action border-0 rounded mb-1">
+              <i class="bi bi-gear me-2"></i> Settings
+            </a>
+            <a href="../index.html"' class="list-group-item list-group-item-action border-0 rounded mt-3 text-danger">
+              <i class="bi bi-box-arrow-right me-2"></i> Sign Out
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <main class="col-lg-10 p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+          <div>
+            <div class="grades-eyebrow mb-1">
+              <i class="bi bi-graph-up-arrow me-1"></i> Academic Standing &amp; Analytics
+            </div>
+            <h1 class="h3 fw-bold mb-0">Academic Standing &amp; Quiz Scores</h1>
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <span id="currentGwaBadge" class="gwa-pill-badge">Current GWA: 1.75</span>
+            <button type="button" id="syncGradesBtn" class="btn btn-outline-primary btn-sm fw-semibold">
+              <i class="bi bi-arrow-repeat me-1"></i> Sync Quiz Scores
+            </button>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6 col-xl-3">
+            <div class="card border-0 shadow-sm rounded-3 h-100">
+              <div class="card-body">
+                <div class="text-muted small mb-1">Overall Quiz Average</div>
+                <div id="overallQuizAvg" class="fs-4 fw-bold text-brand">0%</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="card border-0 shadow-sm rounded-3 h-100">
+              <div class="card-body">
+                <div class="text-muted small mb-1">Subjects On Track / Excelling</div>
+                <div id="healthySubjectsCount" class="fs-4 fw-bold text-brand">0</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="card border-0 shadow-sm rounded-3 h-100">
+              <div class="card-body">
+                <div class="text-muted small mb-1">Needs AI Review</div>
+                <div id="atRiskSubjectsCount" class="fs-4 fw-bold text-brand">0</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xl-3">
+            <div class="card border-0 shadow-sm rounded-3 h-100">
+              <div class="card-body">
+                <div class="text-muted small mb-1">Lowest Subject Focus</div>
+                <div id="lowestSubjectName" class="fs-6 fw-bold text-brand">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-2 mb-3">
+          <div class="col-md-8">
+            <input type="text" id="gradeSearchInput" class="form-control" placeholder="Search subject title...">
+          </div>
+          <div class="col-md-4">
+            <select id="gradeStatusFilter" class="form-select" aria-label="Filter by AI Risk Status">
+              <option value="All">All AI Status</option>
+              <option value="Excelling">Excelling</option>
+              <option value="On Track">On Track</option>
+              <option value="Needs Review">Needs Review</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card border-0 shadow-sm rounded-3 mb-4">
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr>
+                    <th>SUBJECT TITLE</th>
+                    <th>QUIZ AVERAGE</th>
+                    <th>CURRENT GRADE</th>
+                    <th>AI RISK STATUS</th>
+                    <th>ACTIONS</th>
+                  </tr>
+                </thead>
+                <tbody id="gradesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="aiGradeInsightCard" class="card border-0 shadow-sm rounded-3 schedule-ai-banner">
+          <div class="card-body">
+            <div class="text-muted small fw-semibold mb-1">AI STANDING INSIGHT &amp; SCHEDULE REMINDER</div>
+            <div id="aiGradeInsightText">
+              <strong>Reminder:</strong> Click Schedule Review on any subject to automatically add a remedial session to your Schedule.
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      const GRADES_STORAGE_KEY = "edupulse_grades_standing_v1";
+      const SCHEDULE_STORAGE_KEY = "edupulse_schedule_tasks_v1";
+
+      const defaultGrades = [
+        {
+          id: "sub_web",
+          subject: "Web Systems & Technologies",
+          quizAverage: 92,
+          units: 3
+        },
+        {
+          id: "sub_dsa",
+          subject: "Data Structures & Algorithms",
+          quizAverage: 72,
+          units: 3
+        },
+        {
+          id: "sub_im",
+          subject: "Information Management",
+          quizAverage: 85,
+          units: 3
+        }
+      ];
+
+      function computeGradePoint(avg) {
+        if (avg >= 95) return 1.00;
+        if (avg >= 90) return 1.25;
+        if (avg >= 87) return 1.50;
+        if (avg >= 84) return 1.75;
+        if (avg >= 80) return 2.00;
+        if (avg >= 75) return 2.25;
+        if (avg >= 70) return 2.50;
+        if (avg >= 65) return 2.75;
+        if (avg >= 60) return 3.00;
+        return 5.00;
+      }
+
+      function computeRiskStatus(avg) {
+        if (avg >= 90) return "Excelling";
+        if (avg >= 78) return "On Track";
+        return "Needs Review";
+      }
+
+      function autoDetectQuizScoresFromStorage(baseList) {
+        const mergedMap = new Map();
+        baseList.forEach(function (item) {
+          mergedMap.set(String(item.subject).toLowerCase(), Object.assign({}, item));
+        });
+
+        let detectedCount = 0;
+
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const key = localStorage.key(i);
+            if (!key || key === GRADES_STORAGE_KEY || key === SCHEDULE_STORAGE_KEY) continue;
+            const rawVal = localStorage.getItem(key);
+            if (!rawVal || (rawVal[0] !== "{" && rawVal[0] !== "[")) continue;
+
+            const parsed = JSON.parse(rawVal);
+            const entries = Array.isArray(parsed)
+              ? parsed
+              : (parsed && typeof parsed === "object" ? Object.values(parsed) : []);
+
+            entries.forEach(function (entry) {
+              if (!entry || typeof entry !== "object") return;
+              const title = entry.title || entry.moduleTitle || entry.subject || entry.topic || entry.programCode;
+              const score = typeof entry.score === "number" ? entry.score : (typeof entry.bestScore === "number" ? entry.bestScore : null);
+              const total = typeof entry.total === "number" ? entry.total : (typeof entry.totalQuestions === "number" ? entry.totalQuestions : null);
+              const directPct = typeof entry.quizAverage === "number" ? entry.quizAverage : (typeof entry.percentage === "number" ? entry.percentage : null);
+
+              let pct = null;
+              if (directPct !== null && !Number.isNaN(directPct)) {
+                pct = Math.max(0, Math.min(100, Math.round(directPct)));
+              } else if (score !== null && total && total > 0) {
+                pct = Math.max(0, Math.min(100, Math.round((score / total) * 100)));
+              }
+
+              if (title && pct !== null) {
+                const normKey = String(title).trim().toLowerCase();
+                const existing = mergedMap.get(normKey);
+                if (existing) {
+                  existing.quizAverage = pct;
+                } else {
+                  mergedMap.set(normKey, {
+                    id: "auto_" + normKey.replace(/[^a-z0-9]+/g, "_"),
+                    subject: String(title).trim(),
+                    quizAverage: pct,
+                    units: Number(entry.units) || 3
+                  });
+                }
+                detectedCount++;
+              }
+            });
+          }
+        } catch (e) {
+          // Ignore unrelated localStorage items
+        }
+
+        return {
+          items: Array.from(mergedMap.values()),
+          detectedCount: detectedCount
+        };
+      }
+
+      function loadGrades() {
+        let base = defaultGrades.slice();
+        try {
+          const raw = localStorage.getItem(GRADES_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              base = parsed;
+            }
+          }
+        } catch (e) {
+          base = defaultGrades.slice();
+        }
+
+        const autoResult = autoDetectQuizScoresFromStorage(base);
+        localStorage.setItem(GRADES_STORAGE_KEY, JSON.stringify(autoResult.items));
+        return autoResult;
+      }
+
+      function scheduleRemedialReview(subjectName, avgScore) {
+        let existing = [];
+        try {
+          const raw = localStorage.getItem(SCHEDULE_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) existing = parsed;
+          }
+        } catch (e) {
+          existing = [];
+        }
+
+        const now = new Date();
+        const tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000);
+        const dateLabel = tomorrow.toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric"
+        }) + " • 3:00 PM";
+
+        const activityText = "AI Remedial Review (" + avgScore + "% Quiz Avg)";
+        const duplicate = existing.some(function (t) {
+          return t.subject === subjectName && t.activity === activityText && t.status === "Upcoming";
+        });
+
+        if (!duplicate) {
+          existing.unshift({
+            id: "grade_rem_" + Date.now(),
+            dateTime: dateLabel,
+            subject: subjectName,
+            activity: activityText,
+            priority: avgScore < 78 ? "High" : "Medium",
+            status: "Upcoming"
+          });
+          localStorage.setItem(SCHEDULE_STORAGE_KEY, JSON.stringify(existing));
+        }
+
+        return {
+          dateLabel: dateLabel,
+          alreadyScheduled: duplicate
+        };
+      }
+
+      const initialLoad = loadGrades();
+      let grades = initialLoad.items;
+      let lastDetectedCount = initialLoad.detectedCount;
+
+      function setInsightMessage(prefixBold, bodyMessage) {
+        const insightEl = document.getElementById("aiGradeInsightText");
+        if (!insightEl) return;
+        insightEl.innerHTML = "";
+        const strong = document.createElement("strong");
+        strong.textContent = prefixBold + " ";
+        insightEl.appendChild(strong);
+        insightEl.appendChild(document.createTextNode(bodyMessage));
+      }
+
+      function updateSummaryAndGWA(customNotice) {
+        const totalUnits = grades.reduce(function (sum, item) {
+          return sum + (Number(item.units) || 3);
+        }, 0);
+
+        const weightedGrade = grades.reduce(function (sum, item) {
+          const gp = computeGradePoint(Number(item.quizAverage) || 0);
+          const u = Number(item.units) || 3;
+          return sum + gp * u;
+        }, 0);
+
+        const gwa = totalUnits > 0 ? (weightedGrade / totalUnits).toFixed(2) : "1.75";
+        const avgScore = grades.length > 0
+          ? Math.round(grades.reduce(function (s, i) { return s + (Number(i.quizAverage) || 0); }, 0) / grades.length)
+          : 0;
+
+        const healthyCount = grades.filter(function (i) {
+          const st = computeRiskStatus(Number(i.quizAverage) || 0);
+          return st === "Excelling" || st === "On Track";
+        }).length;
+
+        const riskItems = grades.filter(function (i) {
+          return computeRiskStatus(Number(i.quizAverage) || 0) === "Needs Review";
+        });
+
+        const lowestItem = grades.slice().sort(function (a, b) {
+          return (Number(a.quizAverage) || 0) - (Number(b.quizAverage) || 0);
+        })[0];
+
+        const gwaBadge = document.getElementById("currentGwaBadge");
+        const avgEl = document.getElementById("overallQuizAvg");
+        const healthyEl = document.getElementById("healthySubjectsCount");
+        const riskEl = document.getElementById("atRiskSubjectsCount");
+        const lowestEl = document.getElementById("lowestSubjectName");
+
+        if (gwaBadge) gwaBadge.textContent = "Current GWA: " + gwa;
+        if (avgEl) avgEl.textContent = avgScore + "%";
+        if (healthyEl) healthyEl.textContent = String(healthyCount);
+        if (riskEl) riskEl.textContent = String(riskItems.length);
+        if (lowestEl) lowestEl.textContent = lowestItem ? lowestItem.subject : "—";
+
+        if (customNotice) {
+          setInsightMessage(customNotice.title, customNotice.text);
+          return;
+        }
+
+        const syncTag = lastDetectedCount > 0
+          ? "[Auto-detected " + lastDetectedCount + " quiz record(s) from storage] "
+          : "";
+
+        if (lowestItem && Number(lowestItem.quizAverage) < 80) {
+          setInsightMessage(
+            "Reminder:",
+            syncTag + lowestItem.subject + " currently has a " + lowestItem.quizAverage + "% quiz average. Click Schedule Review to automatically schedule a remedial session and set a reminder."
+          );
+        } else {
+          setInsightMessage(
+            "Reminder:",
+            syncTag + "Current GWA is " + gwa + ". You can still click Schedule Review on any subject to schedule a study session with a reminder."
+          );
+        }
+      }
+
+      function renderGradesTable(customNotice) {
+        const tbody = document.getElementById("gradesTableBody");
+        if (!tbody) return;
+
+        const searchVal = (document.getElementById("gradeSearchInput")?.value || "").trim().toLowerCase();
+        const statusFilter = document.getElementById("gradeStatusFilter")?.value || "All";
+
+        const filtered = grades.filter(function (item) {
+          const st = computeRiskStatus(Number(item.quizAverage) || 0);
+          const matchesStatus = statusFilter === "All" || st === statusFilter;
+          const matchesSearch = !searchVal || String(item.subject).toLowerCase().includes(searchVal);
+          return matchesStatus && matchesSearch;
+        });
+
+        tbody.innerHTML = "";
+
+        if (filtered.length === 0) {
+          const tr = document.createElement("tr");
+          const td = document.createElement("td");
+          td.colSpan = 5;
+          td.className = "text-center text-muted py-4";
+          td.textContent = "No matching subjects found.";
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+          updateSummaryAndGWA(customNotice);
+          return;
+        }
+
+        filtered.forEach(function (item) {
+          const avg = Number(item.quizAverage) || 0;
+          const gp = computeGradePoint(avg).toFixed(2);
+          const status = computeRiskStatus(avg);
+
+          const tr = document.createElement("tr");
+
+          const tdSub = document.createElement("td");
+          const strongSub = document.createElement("strong");
+          strongSub.textContent = item.subject;
+          tdSub.appendChild(strongSub);
+
+          const tdQuiz = document.createElement("td");
+          tdQuiz.textContent = avg + "%";
+
+          const tdGrade = document.createElement("td");
+          const gradeSpan = document.createElement("span");
+          gradeSpan.className = status === "Needs Review" ? "grade-score-risk" : "grade-score-strong";
+          gradeSpan.textContent = gp;
+          tdGrade.appendChild(gradeSpan);
+
+          const tdStatus = document.createElement("td");
+          const badge = document.createElement("span");
+          if (status === "Excelling") {
+            badge.className = "badge text-bg-success";
+          } else if (status === "Needs Review") {
+            badge.className = "badge text-bg-warning text-dark";
+          } else {
+            badge.className = "badge text-bg-primary";
+          }
+          badge.textContent = status;
+          tdStatus.appendChild(badge);
+
+          const tdActions = document.createElement("td");
+          tdActions.className = "text-nowrap";
+
+          const schedBtn = document.createElement("button");
+          schedBtn.type = "button";
+          schedBtn.className = "btn btn-sm btn-outline-primary";
+          schedBtn.textContent = "Schedule Review";
+          schedBtn.addEventListener("click", function () {
+            const result = scheduleRemedialReview(item.subject, avg);
+            renderGradesTable({
+              title: "Scheduled & Reminder Set:",
+              text: result.alreadyScheduled
+                ? item.subject + " is already scheduled for " + result.dateLabel + " in your Schedule planner."
+                : item.subject + " has been scheduled for " + result.dateLabel + " in your Schedule planner. Don't forget your review session!"
+            });
+          });
+
+          tdActions.appendChild(schedBtn);
+
+          tr.appendChild(tdSub);
+          tr.appendChild(tdQuiz);
+          tr.appendChild(tdGrade);
+          tr.appendChild(tdStatus);
+          tr.appendChild(tdActions);
+
+          tbody.appendChild(tr);
+        });
+
+        updateSummaryAndGWA(customNotice);
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const searchInput = document.getElementById("gradeSearchInput");
+        const statusFilter = document.getElementById("gradeStatusFilter");
+        const syncBtn = document.getElementById("syncGradesBtn");
+
+        if (searchInput) searchInput.addEventListener("input", function () { renderGradesTable(); });
+        if (statusFilter) statusFilter.addEventListener("change", function () { renderGradesTable(); });
+
+        if (syncBtn) {
+          syncBtn.addEventListener("click", function () {
+            const autoResult = autoDetectQuizScoresFromStorage(grades);
+            grades = autoResult.items;
+            lastDetectedCount = autoResult.detectedCount;
+            localStorage.setItem(GRADES_STORAGE_KEY, JSON.stringify(grades));
+            renderGradesTable({
+              title: "Quiz Scores Synced:",
+              text: "Scanned localStorage and updated grades (" + lastDetectedCount + " quiz record(s) detected)."
+            });
+          });
+        }
+
+        renderGradesTable();
+      });
+    })();
+  </script>
+</body>
+</html>

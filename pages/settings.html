@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduPulse AI | Settings</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/css/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <nav class="navbar navbar-expand-lg navbar-dark shadow-sm sticky-top bg-brand">
+    <div class="container-fluid px-4">
+      <button class="btn btn-outline-light btn-sm d-lg-none me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas" aria-label="Toggle navigation">
+        <i class="bi bi-list"></i>
+      </button>
+      <a class="navbar-brand fw-bold" href="../index.html">
+        <i class="bi bi-mortarboard-fill text-warning me-2"></i>EduPulse AI
+      </a>
+      <div class="ms-auto d-flex align-items-center gap-3">
+        <span class="badge bg-warning text-dark d-none d-sm-inline-block">USTP Student Portal</span>
+        <div class="dropdown">
+          <button type="button" id="navStudentName" class="btn btn-sm btn-outline-light rounded-pill px-3 dropdown-toggle d-inline-flex align-items-center gap-2" data-bs-toggle="dropdown" aria-expanded="false">
+            <img id="navStudentAvatar" src="" alt="Student photo" class="rounded-circle object-fit-cover d-none" width="20" height="20">
+            <i id="navStudentIcon" class="bi bi-person-circle"></i>
+            <span id="navStudentLabel">Aijane Omac</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2">
+            <li>
+              <a class="dropdown-item py-2 active" href="settings.html">
+                <i class="bi bi-gear me-2"></i> Settings
+              </a>
+            </li>
+            <li><hr class="dropdown-divider my-1"></li>
+            <li>
+              <a class="dropdown-item py-2 text-danger" href="../index.html"'>
+                <i class="bi bi-box-arrow-right me-2"></i> Sign Out
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid">
+    <div class="row">
+      <aside class="col-lg-2 d-none d-lg-block bg-white border-end min-vh-100 p-3">
+        <div class="list-group list-group-flush">
+          <a href="dashboard.html" class="list-group-item list-group-item-action border-0 rounded mb-1">
+            <i class="bi bi-grid me-2"></i> Dashboard
+          </a>
+          <a href="courses.html" class="list-group-item list-group-item-action border-0 rounded mb-1">
+            <i class="bi bi-book me-2"></i> Adaptive Modules
+          </a>
+          <a href="schedule.html" class="list-group-item list-group-item-action border-0 rounded mb-1">
+            <i class="bi bi-calendar-event me-2"></i> Schedule
+          </a>
+          <a href="grades.html" class="list-group-item list-group-item-action border-0 rounded mb-1">
+            <i class="bi bi-bar-chart me-2"></i> Grades
+          </a>
+          <a href="settings.html" class="list-group-item list-group-item-action border-0 rounded mb-1 active bg-brand text-white">
+            <i class="bi bi-gear me-2"></i> Settings
+          </a>
+          <a href="../index.html"' class="list-group-item list-group-item-action border-0 rounded mt-3 text-danger">
+            <i class="bi bi-box-arrow-right me-2"></i> Sign Out
+          </a>
+        </div>
+      </aside>
+
+      <div class="offcanvas offcanvas-start d-lg-none" tabindex="-1" id="sidebarOffcanvas" aria-labelledby="sidebarOffcanvasLabel">
+        <div class="offcanvas-header">
+          <h5 class="offcanvas-title fw-bold" id="sidebarOffcanvasLabel">EduPulse AI</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+          <div class="list-group list-group-flush">
+            <a href="dashboard.html" class="list-group-item list-group-item-action border-0 rounded mb-1">
+              <i class="bi bi-grid me-2"></i> Dashboard
+            </a>
+            <a href="courses.html" class="list-group-item list-group-item-action border-0 rounded mb-1">
+              <i class="bi bi-book me-2"></i> Adaptive Modules
+            </a>
+            <a href="schedule.html" class="list-group-item list-group-item-action border-0 rounded mb-1">
+              <i class="bi bi-calendar-event me-2"></i> Schedule
+            </a>
+            <a href="grades.html" class="list-group-item list-group-item-action border-0 rounded mb-1">
+              <i class="bi bi-bar-chart me-2"></i> Grades
+            </a>
+            <a href="settings.html" class="list-group-item list-group-item-action border-0 rounded mb-1 active bg-brand text-white">
+              <i class="bi bi-gear me-2"></i> Settings
+            </a>
+            <a 
+            ss="list-group-item list-group-item-action border-0 rounded mt-3 text-danger">
+              <i class="bi bi-box-arrow-right me-2"></i> Sign Out
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <main class="col-lg-10 p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+          <div>
+            <div class="grades-eyebrow mb-1">
+              <i class="bi bi-sliders me-1"></i> Account &amp; AI Preferences
+            </div>
+            <h1 class="h3 fw-bold mb-0">Student Profile &amp; Portal Settings</h1>
+          </div>
+          <button type="button" id="resetPortalDataBtn" class="btn btn-outline-danger btn-sm fw-semibold">
+            <i class="bi bi-arrow-counterclockwise me-1"></i> Reset All Portal Data
+          </button>
+        </div>
+
+        <div class="row g-4 mb-4">
+          <div class="col-lg-7">
+            <div class="card border-0 shadow-sm rounded-3 h-100">
+              <div class="card-body p-4">
+                <h2 class="h6 fw-bold text-brand mb-3">USTP Student Information</h2>
+
+                <form id="studentProfileForm">
+                  <div class="d-flex flex-wrap align-items-center gap-3 mb-4 pb-3 border-bottom">
+                    <div class="position-relative d-flex align-items-center justify-content-center rounded-circle bg-light border overflow-hidden" style="width: 72px; height: 72px; flex-shrink: 0;">
+                      <img id="profilePhotoPreview" src="" alt="Profile preview" class="w-100 h-100 object-fit-cover d-none">
+                      <i id="profilePhotoPlaceholder" class="bi bi-person-fill text-secondary fs-2"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                      <label for="profilePhotoInput" class="form-label small fw-semibold mb-1">Profile Picture</label>
+                      <div class="d-flex flex-wrap align-items-center gap-2">
+                        <input type="file" id="profilePhotoInput" class="form-control form-control-sm" accept="image/*" style="max-width: 260px;">
+                        <button type="button" id="removePhotoBtn" class="btn btn-sm btn-outline-secondary">Remove Photo</button>
+                      </div>
+                      <div class="form-text small">JPG, PNG, or WebP (saved locally in browser).</div>
+                    </div>
+                  </div>
+
+                  <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                      <label for="studentFullName" class="form-label small fw-semibold">Full Name</label>
+                      <input type="text" id="studentFullName" class="form-control" value="Aijane Omac" required>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="studentCourse" class="form-label small fw-semibold">Course / Program</label>
+                      <select id="studentCourse" class="form-select">
+                        <option value="BSIT" selected>BSIT - BS Information Technology</option>
+                        <option value="BSCS">BSCS - BS Computer Science</option>
+                        <option value="BSDS">BSDS - BS Data Science</option>
+                        <option value="BSCE">BSCE - BS Civil Engineering</option>
+                        <option value="BSEE">BSEE - BS Electrical Engineering</option>
+                        <option value="BSME">BSME - BS Mechanical Engineering</option>
+                        <option value="BSECE">BSECE - BS Electronics Engineering</option>
+                        <option value="BS Arch">BS Arch - BS Architecture</option>
+                        <option value="BSAM">BSAM - BS Applied Mathematics</option>
+                        <option value="BS Phys">BS Phys - BS Applied Physics</option>
+                        <option value="BS Chem">BS Chem - BS Applied Chemistry</option>
+                        <option value="BSFT">BSFT - BS Food Technology</option>
+                        <option value="BTLed">BTLed - Bachelor of Technology and Livelihood Education</option>
+                        <option value="BSEd">BSEd - Bachelor of Secondary Education</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="studentYearLevel" class="form-label small fw-semibold">Year Level</label>
+                      <select id="studentYearLevel" class="form-select">
+                        <option value="1st Year" selected>1st Year</option>
+                        <option value="2nd Year">2nd Year</option>
+                        <option value="3rd Year">3rd Year</option>
+                        <option value="4th Year">4th Year</option>
+                        <option value="5th Year">5th Year</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="studentSection" class="form-label small fw-semibold">Section</label>
+                      <input type="text" id="studentSection" class="form-control" value="IT1R13" required>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="studentCampus" class="form-label small fw-semibold">Campus</label>
+                      <input type="text" id="studentCampus" class="form-control" value="USTP Cagayan de Oro" required>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="studentTargetGwa" class="form-label small fw-semibold">Target GWA Goal</label>
+                      <select id="studentTargetGwa" class="form-select">
+                        <option value="1.25 (President's Lister)">1.25 (President's Lister)</option>
+                        <option value="1.50 (Dean's Lister)">1.50 (Dean's Lister)</option>
+                        <option value="1.75 (Academic Scholar)" selected>1.75 (Academic Scholar)</option>
+                        <option value="2.00 (Good Standing)">2.00 (Good Standing)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn btn-brand fw-semibold px-4">Save Profile Settings</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="card border-0 shadow-sm rounded-3 h-100">
+              <div class="card-body p-4 d-flex flex-column">
+                <h2 class="h6 fw-bold text-brand mb-3">AI Study Automation</h2>
+
+                <div class="form-check form-switch mb-3">
+                  <input class="form-check-input" type="checkbox" role="switch" id="toggleRemedialAuto" checked>
+                  <label class="form-check-label small" for="toggleRemedialAuto">
+                    Auto-add remedial tasks to Schedule when quiz score is below target
+                  </label>
+                </div>
+
+                <div class="form-check form-switch mb-3">
+                  <input class="form-check-input" type="checkbox" role="switch" id="toggleGradesSync" checked>
+                  <label class="form-check-label small" for="toggleGradesSync">
+                    Auto-sync Adaptive Module quiz averages to Grades &amp; GWA
+                  </label>
+                </div>
+
+                <div class="form-check form-switch mb-3">
+                  <input class="form-check-input" type="checkbox" role="switch" id="togglePomodoroChime" checked>
+                  <label class="form-check-label small" for="togglePomodoroChime">
+                    Play chime alert when focus session timer completes
+                  </label>
+                </div>
+
+                <div class="form-check form-switch mb-4 pb-3 border-bottom">
+                  <input class="form-check-input" type="checkbox" role="switch" id="toggleModuleAiTips" checked>
+                  <label class="form-check-label small" for="toggleModuleAiTips">
+                    Show AI mastery tips inside opened modules
+                  </label>
+                </div>
+
+                <div class="mb-3">
+                  <label for="aiMasteryThreshold" class="form-label small fw-semibold">Remedial Mastery Threshold</label>
+                  <select id="aiMasteryThreshold" class="form-select form-select-sm">
+                    <option value="70">70% Mastery Target</option>
+                    <option value="75">75% Mastery Target</option>
+                    <option value="80" selected>80% Mastery Target (Recommended)</option>
+                    <option value="85">85% Mastery Target</option>
+                    <option value="90">90% Mastery Target</option>
+                  </select>
+                </div>
+
+                <div class="mb-3">
+                  <label for="aiFocusDuration" class="form-label small fw-semibold">Default Focus Session Block</label>
+                  <select id="aiFocusDuration" class="form-select form-select-sm">
+                    <option value="15">15 Minutes (Quick Review)</option>
+                    <option value="25" selected>25 Minutes (Standard Focus)</option>
+                    <option value="30">30 Minutes (Steady Session)</option>
+                    <option value="45">45 Minutes (Deep Study)</option>
+                    <option value="50">50 Minutes (Extended Block)</option>
+                  </select>
+                </div>
+
+                <div class="mb-0">
+                  <label for="aiDifficultyMode" class="form-label small fw-semibold">Adaptive Difficulty Strategy</label>
+                  <select id="aiDifficultyMode" class="form-select form-select-sm">
+                    <option value="auto" selected>Auto-Adjust by Quiz Score</option>
+                    <option value="foundational">Foundational First</option>
+                    <option value="challenge">Challenge Mode (Higher Weight)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="portalStatusCard" class="card border-0 shadow-sm rounded-3 schedule-form-card show">
+          <div class="card-body p-4">
+            <div class="small text-muted fw-semibold mb-1">PORTAL STATUS</div>
+            <div id="portalStatusText" class="fw-semibold text-dark">
+              Synced: Your profile, course, year level, picture, and AI study preferences are stored locally in your browser.
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function () {
+      const PROFILE_STORAGE_KEY = "edupulse_student_profile_v2";
+      const AUTOMATION_STORAGE_KEY = "edupulse_ai_automation_v2";
+
+      const defaultProfile = {
+        fullName: "Aijane Omac",
+        course: "BSIT",
+        yearLevel: "1st Year",
+        section: "IT1R13",
+        campus: "USTP Cagayan de Oro",
+        targetGwa: "1.75 (Academic Scholar)",
+        photoDataUrl: ""
+      };
+
+      const defaultAutomation = {
+        remedialAuto: true,
+        gradesSync: true,
+        pomodoroChime: true,
+        moduleAiTips: true,
+        masteryThreshold: "80",
+        focusDuration: "25",
+        difficultyMode: "auto"
+      };
+
+      function loadProfile() {
+        try {
+          const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
+          if (!raw) return Object.assign({}, defaultProfile);
+          return Object.assign({}, defaultProfile, JSON.parse(raw));
+        } catch (e) {
+          return Object.assign({}, defaultProfile);
+        }
+      }
+
+      function saveProfile(profileObj) {
+        localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profileObj));
+      }
+
+      function loadAutomation() {
+        try {
+          const raw = localStorage.getItem(AUTOMATION_STORAGE_KEY);
+          if (!raw) return Object.assign({}, defaultAutomation);
+          return Object.assign({}, defaultAutomation, JSON.parse(raw));
+        } catch (e) {
+          return Object.assign({}, defaultAutomation);
+        }
+      }
+
+      function saveAutomation(autoObj) {
+        localStorage.setItem(AUTOMATION_STORAGE_KEY, JSON.stringify(autoObj));
+      }
+
+      function applyAvatarVisuals(photoDataUrl, fullName) {
+        const previewImg = document.getElementById("profilePhotoPreview");
+        const placeholderIcon = document.getElementById("profilePhotoPlaceholder");
+        const navImg = document.getElementById("navStudentAvatar");
+        const navIcon = document.getElementById("navStudentIcon");
+        const navLabel = document.getElementById("navStudentLabel");
+
+        const hasPhoto = typeof photoDataUrl === "string" && photoDataUrl.startsWith("data:image/");
+
+        if (previewImg && placeholderIcon) {
+          if (hasPhoto) {
+            previewImg.src = photoDataUrl;
+            previewImg.classList.remove("d-none");
+            placeholderIcon.classList.add("d-none");
+          } else {
+            previewImg.src = "";
+            previewImg.classList.add("d-none");
+            placeholderIcon.classList.remove("d-none");
+          }
+        }
+
+        if (navImg && navIcon) {
+          if (hasPhoto) {
+            navImg.src = photoDataUrl;
+            navImg.classList.remove("d-none");
+            navIcon.classList.add("d-none");
+          } else {
+            navImg.src = "";
+            navImg.classList.add("d-none");
+            navIcon.classList.remove("d-none");
+          }
+        }
+
+        if (navLabel) {
+          navLabel.textContent = (fullName || "Aijane Omac").trim();
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        let profile = loadProfile();
+        let automation = loadAutomation();
+
+        const nameInput = document.getElementById("studentFullName");
+        const courseSelect = document.getElementById("studentCourse");
+        const yearSelect = document.getElementById("studentYearLevel");
+        const sectionInput = document.getElementById("studentSection");
+        const campusInput = document.getElementById("studentCampus");
+        const gwaSelect = document.getElementById("studentTargetGwa");
+        const photoInput = document.getElementById("profilePhotoInput");
+        const removePhotoBtn = document.getElementById("removePhotoBtn");
+        const profileForm = document.getElementById("studentProfileForm");
+        const statusText = document.getElementById("portalStatusText");
+
+        const remToggle = document.getElementById("toggleRemedialAuto");
+        const gradesToggle = document.getElementById("toggleGradesSync");
+        const pomoToggle = document.getElementById("togglePomodoroChime");
+        const tipsToggle = document.getElementById("toggleModuleAiTips");
+        const thresholdSelect = document.getElementById("aiMasteryThreshold");
+        const focusSelect = document.getElementById("aiFocusDuration");
+        const diffModeSelect = document.getElementById("aiDifficultyMode");
+        const resetBtn = document.getElementById("resetPortalDataBtn");
+
+        if (nameInput) nameInput.value = profile.fullName;
+        if (courseSelect) courseSelect.value = profile.course;
+        if (yearSelect) yearSelect.value = profile.yearLevel;
+        if (sectionInput) sectionInput.value = profile.section;
+        if (campusInput) campusInput.value = profile.campus;
+        if (gwaSelect) gwaSelect.value = profile.targetGwa;
+        applyAvatarVisuals(profile.photoDataUrl, profile.fullName);
+
+        if (remToggle) remToggle.checked = Boolean(automation.remedialAuto);
+        if (gradesToggle) gradesToggle.checked = Boolean(automation.gradesSync);
+        if (pomoToggle) pomoToggle.checked = Boolean(automation.pomodoroChime);
+        if (tipsToggle) tipsToggle.checked = Boolean(automation.moduleAiTips);
+        if (thresholdSelect) thresholdSelect.value = String(automation.masteryThreshold || "80");
+        if (focusSelect) focusSelect.value = String(automation.focusDuration || "25");
+        if (diffModeSelect) diffModeSelect.value = String(automation.difficultyMode || "auto");
+
+        if (photoInput) {
+          photoInput.addEventListener("change", function () {
+            const file = photoInput.files && photoInput.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (evt) {
+              const resultUrl = typeof evt.target?.result === "string" ? evt.target.result : "";
+              if (!resultUrl) return;
+              profile.photoDataUrl = resultUrl;
+              applyAvatarVisuals(profile.photoDataUrl, nameInput ? nameInput.value : profile.fullName);
+              if (statusText) {
+                statusText.textContent = "Picture selected (" + file.name + "). Click \"Save Profile Settings\" to save changes.";
+              }
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        if (removePhotoBtn) {
+          removePhotoBtn.addEventListener("click", function () {
+            profile.photoDataUrl = "";
+            if (photoInput) photoInput.value = "";
+            applyAvatarVisuals("", nameInput ? nameInput.value : profile.fullName);
+            if (statusText) {
+              statusText.textContent = "Profile picture removed. Click \"Save Profile Settings\" to apply.";
+            }
+          });
+        }
+
+        if (profileForm) {
+          profileForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            profile = {
+              fullName: (nameInput?.value || "Aijane Omac").trim(),
+              course: courseSelect?.value || "BSIT",
+              yearLevel: yearSelect?.value || "1st Year",
+              section: (sectionInput?.value || "IT1R13").trim(),
+              campus: (campusInput?.value || "USTP Cagayan de Oro").trim(),
+              targetGwa: gwaSelect?.value || "1.75 (Academic Scholar)",
+              photoDataUrl: profile.photoDataUrl || ""
+            };
+            saveProfile(profile);
+            applyAvatarVisuals(profile.photoDataUrl, profile.fullName);
+            if (statusText) {
+              statusText.textContent =
+                "Saved: " + profile.fullName + " • " + profile.course + " • " + profile.yearLevel +
+                " (" + profile.section + ") at " + profile.campus + ".";
+            }
+          });
+        }
+
+        function handleAutomationChange() {
+          automation = {
+            remedialAuto: Boolean(remToggle?.checked),
+            gradesSync: Boolean(gradesToggle?.checked),
+            pomodoroChime: Boolean(pomoToggle?.checked),
+            moduleAiTips: Boolean(tipsToggle?.checked),
+            masteryThreshold: thresholdSelect?.value || "80",
+            focusDuration: focusSelect?.value || "25",
+            difficultyMode: diffModeSelect?.value || "auto"
+          };
+          saveAutomation(automation);
+          if (statusText) {
+            statusText.textContent =
+              "Saved AI Automation: Target " + automation.masteryThreshold + "% mastery • " +
+              automation.focusDuration + "-min focus blocks • Mode: " + automation.difficultyMode + ".";
+          }
+        }
+
+        [remToggle, gradesToggle, pomoToggle, tipsToggle, thresholdSelect, focusSelect, diffModeSelect].forEach(function (el) {
+          if (el) el.addEventListener("change", handleAutomationChange);
+        });
+
+        if (resetBtn) {
+          resetBtn.addEventListener("click", function () {
+            localStorage.removeItem(PROFILE_STORAGE_KEY);
+            localStorage.removeItem(AUTOMATION_STORAGE_KEY);
+            localStorage.removeItem("edupulse_14courses_modules_v8");
+            localStorage.removeItem("edupulse_grades_standing_v1");
+            localStorage.removeItem("edupulse_schedule_tasks_v1");
+
+            profile = Object.assign({}, defaultProfile);
+            automation = Object.assign({}, defaultAutomation);
+
+            if (nameInput) nameInput.value = profile.fullName;
+            if (courseSelect) courseSelect.value = profile.course;
+            if (yearSelect) yearSelect.value = profile.yearLevel;
+            if (sectionInput) sectionInput.value = profile.section;
+            if (campusInput) campusInput.value = profile.campus;
+            if (gwaSelect) gwaSelect.value = profile.targetGwa;
+            if (photoInput) photoInput.value = "";
+            applyAvatarVisuals("", profile.fullName);
+
+            if (remToggle) remToggle.checked = automation.remedialAuto;
+            if (gradesToggle) gradesToggle.checked = automation.gradesSync;
+            if (pomoToggle) pomoToggle.checked = automation.pomodoroChime;
+            if (tipsToggle) tipsToggle.checked = automation.moduleAiTips;
+            if (thresholdSelect) thresholdSelect.value = automation.masteryThreshold;
+            if (focusSelect) focusSelect.value = automation.focusDuration;
+            if (diffModeSelect) diffModeSelect.value = automation.difficultyMode;
+
+            if (statusText) {
+              statusText.textContent = "Reset complete: Default profile and portal settings restored.";
+            }
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

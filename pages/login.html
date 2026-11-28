@@ -1,0 +1,207 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPulse AI | Portal Login</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../assets/css/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    
+</head>
+<body class="login-page">
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-7 col-lg-5">
+                
+                <div class="card ustp-glass-card position-relative border-0">
+                    
+                    <!-- Close / Back to Home Icon -->
+                    <a href="../index.html" class="position-absolute top-0 end-0 m-3 btn btn-sm btn-dark rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+                        <i class="bi bi-x lg small"></i>
+                    </a>
+
+                    <!-- Logo & Header -->
+                    <div class="text-center mb-3">
+                        <img src="../assets/images/edupulse.jpg.jpg" alt="EduPulse AI Logo" style="width: 80px; height: auto;" class="mb-1">
+                        <h4 class="fw-bold ustp-navy-text mb-0" style="font-size: 1.1rem;">EduPulse AI</h4>
+                    </div>
+
+                    <!-- Role Selector Tabs -->
+                    <div class="d-flex mb-3 p-1 rounded-3 bg-light border">
+                        <button type="button" class="btn btn-sm w-50 fw-semibold text-white active" id="studentBtn" style="background-color: #101838;" onclick="setRole('student')">
+                            <i class="bi bi-mortarboard-fill me-1"></i> Student
+                        </button>
+                        <button type="button" class="btn btn-sm w-50 fw-semibold text-muted" id="instructorBtn" style="background-color: transparent;" onclick="setRole('instructor')">
+                            <i class="bi bi-person-workspace me-1"></i> Instructor
+                        </button>
+                    </div>
+
+                    <form action="dashboard.html" method="GET">
+                        
+                        <!-- Email Address -->
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold ustp-navy-text">USTP Email Address</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted"><i class="bi bi-envelope"></i></span>
+                                <input type="email" id="emailInput" class="form-control" placeholder="student@ustp.edu.ph" required>
+                            </div>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold ustp-navy-text">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light text-muted"><i class="bi bi-lock"></i></span>
+                                <input type="password" class="form-control" placeholder="Enter your password" required>
+                            </div>
+                        </div>
+
+                        <!-- STUDENT FIELDS -->
+                        <div id="studentFields">
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold ustp-navy-text">Degree Program / Course</label>
+                                <select class="form-select">
+                                    <option selected disabled>Select USTP Course</option>
+                                    <option>BS Information Technology (BSIT)</option>
+                                    <option>BS Computer Science (BSCS)</option>
+                                    <option>BS Data Science (BSDS)</option>
+                                    <option>BS Civil Engineering (BSCE)</option>
+                                    <option>BS Electrical Engineering (BSEE)</option>
+                                    <option>BS Mechanical Engineering (BSME)</option>
+                                    <option>BS Electronics Engineering (BSECE)</option>
+                                    <option>BS Architecture (BS Arch)</option>
+                                    <option>BS Applied Mathematics (BSAM)</option>
+                                    <option>BS Physics (BS Phys)</option>
+                                    <option>BS Chemistry (BS Chem)</option>
+                                    <option>BS Food Technology (BSFT)</option>
+                                    <option>Bachelor of Technology and Livelihood Education (BTLEd)</option>
+                                    <option>Bachelor of Secondary Education (BSEd)</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold ustp-navy-text">Year Level</label>
+                                <select class="form-select">
+                                    <option selected disabled>Select Year Level</option>
+                                    <option>1st Year</option>
+                                    <option>2nd Year</option>
+                                    <option>3rd Year</option>
+                                    <option>4th Year</option>
+                                    <option>5th Year</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- INSTRUCTOR FIELDS -->
+                        <div id="instructorFields" style="display: none;">
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold ustp-navy-text">College / Department</label>
+                                <select class="form-select">
+                                    <option selected disabled>Select USTP College</option>
+                                    <option>CITC (College of Information Technology & Computing)</option>
+                                    <option>CEA (College of Engineering & Architecture)</option>
+                                    <option>CSM (College of Science & Mathematics)</option>
+                                    <option>CSTE (College of Science & Technology Education)</option>
+                                    <option>COT (College of Technology)</option>
+                                    <option>SHS (Senior High School Department)</option>
+                                    <option>General Education Department</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold ustp-navy-text">Faculty ID Number</label>
+                                <input type="text" class="form-control" placeholder="e.g., FAC-2026-001">
+                            </div>
+                        </div>
+
+                        <!-- Remember me & Forgot Password -->
+                        <div class="d-flex justify-content-between align-items-center mb-3 small">
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input" id="remember">
+                                <label class="form-check-label text-muted" for="remember">Remember me</label>
+                            </div>
+                            <a href="#" class="text-decoration-none ustp-navy-text fw-semibold" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal">Forgot Password?</a>
+                        </div>
+
+                        <!-- Login Button -->
+                        <button type="submit" class="btn w-100 text-white fw-bold py-2 shadow-sm" style="background-color: #f39c12;">
+                            Login to Portal <i class="bi bi-box-arrow-in-right ms-1"></i>
+                        </button>
+                    </form>
+
+                    <!-- Footer link -->
+                    <div class="text-center mt-3 small">
+                        <span class="text-muted">Don't have an account?</span> 
+                        <a href="signup.html" class="text-decoration-none fw-bold" style="color: #f39c12;">Sign Up</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="border-radius: 16px;">
+                <div class="modal-header text-white" style="background-color: #101838;">
+                    <h5 class="modal-title fs-6 fw-bold"><i class="bi bi-key-fill me-2" style="color: #f39c12;"></i> Reset Password</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-muted small mb-3">Enter your USTP email address below, and we'll send you instructions to reset your password.</p>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold" style="color: #101838;">USTP Email Address</label>
+                        <input type="email" id="resetEmailInput" class="form-control" placeholder="e.g., student@ustp.edu.ph" required>
+                    </div>
+                   <button type="button" class="btn w-100 text-white fw-bold py-2 shadow-sm" style="background-color: #f39c12;" data-bs-dismiss="modal">
+    Send Reset Instructions
+</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle (Importante para mogana ang Forgot Password Modal!) -->
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Role Switch Script -->
+    <script>
+        function setRole(role) {
+            const studentBtn = document.getElementById('studentBtn');
+            const instructorBtn = document.getElementById('instructorBtn');
+            const portalBadge = document.getElementById('portalBadge');
+            const emailInput = document.getElementById('emailInput');
+            const studentFields = document.getElementById('studentFields');
+            const instructorFields = document.getElementById('instructorFields');
+            
+            if (role === 'student') {
+                studentBtn.classList.add('text-white', 'active');
+                studentBtn.style.backgroundColor = '#101838';
+                studentBtn.classList.remove('text-muted');
+                
+                instructorBtn.classList.remove('text-white', 'active');
+                instructorBtn.style.backgroundColor = 'transparent';
+                instructorBtn.classList.add('text-muted');
+
+                emailInput.placeholder = 'student@ustp.edu.ph';
+                studentFields.style.display = 'block';
+                instructorFields.style.display = 'none';
+            } else {
+                instructorBtn.classList.add('text-white', 'active');
+                instructorBtn.style.backgroundColor = '#101838';
+                instructorBtn.classList.remove('text-muted');
+                
+                studentBtn.classList.remove('text-white', 'active');
+                studentBtn.style.backgroundColor = 'transparent';
+                studentBtn.classList.add('text-muted');
+
+                emailInput.placeholder = 'instructor@ustp.edu.ph';
+                studentFields.style.display = 'none';
+                instructorFields.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
