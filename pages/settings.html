@@ -16,8 +16,8 @@
         <i class="bi bi-list"></i>
       </button>
       <a class="navbar-brand fw-bold" href="../index.html">
-        <i class="bi bi-mortarboard-fill text-warning me-2"></i>EduPulse AI
-      </a>
+<img src="../assets/images/logo-white.jpg.png" alt="EduPulse AI Logo" style="height: 38px; width: auto; object-fit: contain;" class="me-2">EduPulse AI      <div class="ms-auto d-flex align-items-center gap-3">
+</a>
       <div class="ms-auto d-flex align-items-center gap-3">
         <span class="badge bg-warning text-dark d-none d-sm-inline-block">USTP Student Portal</span>
         <div class="dropdown">
@@ -28,7 +28,7 @@
           </button>
           <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2">
             <li>
-              <a class="dropdown-item py-2 active" href="settings.html">
+              <a class="dropdown-item py-2" href="settings.html">
                 <i class="bi bi-gear me-2"></i> Settings
               </a>
             </li>
@@ -63,6 +63,9 @@
           <a href="settings.html" class="list-group-item list-group-item-action border-0 rounded mb-1 active bg-brand text-white">
             <i class="bi bi-gear me-2"></i> Settings
           </a>
+          <a href="instructor.html" class="list-group-item list-group-item-action border-0 rounded mb-1">
+  <i class="bi bi-person-badge me-2"></i> Instructor View
+</a>
           <a href="../index.html"' class="list-group-item list-group-item-action border-0 rounded mt-3 text-danger">
             <i class="bi bi-box-arrow-right me-2"></i> Sign Out
           </a>
@@ -274,246 +277,6 @@
   </div>
 
   <script src="../assets/js/bootstrap.bundle.min.js"></script>
-  <script>
-    (function () {
-      const PROFILE_STORAGE_KEY = "edupulse_student_profile_v2";
-      const AUTOMATION_STORAGE_KEY = "edupulse_ai_automation_v2";
-
-      const defaultProfile = {
-        fullName: "Aijane Omac",
-        course: "BSIT",
-        yearLevel: "1st Year",
-        section: "IT1R13",
-        campus: "USTP Cagayan de Oro",
-        targetGwa: "1.75 (Academic Scholar)",
-        photoDataUrl: ""
-      };
-
-      const defaultAutomation = {
-        remedialAuto: true,
-        gradesSync: true,
-        pomodoroChime: true,
-        moduleAiTips: true,
-        masteryThreshold: "80",
-        focusDuration: "25",
-        difficultyMode: "auto"
-      };
-
-      function loadProfile() {
-        try {
-          const raw = localStorage.getItem(PROFILE_STORAGE_KEY);
-          if (!raw) return Object.assign({}, defaultProfile);
-          return Object.assign({}, defaultProfile, JSON.parse(raw));
-        } catch (e) {
-          return Object.assign({}, defaultProfile);
-        }
-      }
-
-      function saveProfile(profileObj) {
-        localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profileObj));
-      }
-
-      function loadAutomation() {
-        try {
-          const raw = localStorage.getItem(AUTOMATION_STORAGE_KEY);
-          if (!raw) return Object.assign({}, defaultAutomation);
-          return Object.assign({}, defaultAutomation, JSON.parse(raw));
-        } catch (e) {
-          return Object.assign({}, defaultAutomation);
-        }
-      }
-
-      function saveAutomation(autoObj) {
-        localStorage.setItem(AUTOMATION_STORAGE_KEY, JSON.stringify(autoObj));
-      }
-
-      function applyAvatarVisuals(photoDataUrl, fullName) {
-        const previewImg = document.getElementById("profilePhotoPreview");
-        const placeholderIcon = document.getElementById("profilePhotoPlaceholder");
-        const navImg = document.getElementById("navStudentAvatar");
-        const navIcon = document.getElementById("navStudentIcon");
-        const navLabel = document.getElementById("navStudentLabel");
-
-        const hasPhoto = typeof photoDataUrl === "string" && photoDataUrl.startsWith("data:image/");
-
-        if (previewImg && placeholderIcon) {
-          if (hasPhoto) {
-            previewImg.src = photoDataUrl;
-            previewImg.classList.remove("d-none");
-            placeholderIcon.classList.add("d-none");
-          } else {
-            previewImg.src = "";
-            previewImg.classList.add("d-none");
-            placeholderIcon.classList.remove("d-none");
-          }
-        }
-
-        if (navImg && navIcon) {
-          if (hasPhoto) {
-            navImg.src = photoDataUrl;
-            navImg.classList.remove("d-none");
-            navIcon.classList.add("d-none");
-          } else {
-            navImg.src = "";
-            navImg.classList.add("d-none");
-            navIcon.classList.remove("d-none");
-          }
-        }
-
-        if (navLabel) {
-          navLabel.textContent = (fullName || "Aijane Omac").trim();
-        }
-      }
-
-      document.addEventListener("DOMContentLoaded", function () {
-        let profile = loadProfile();
-        let automation = loadAutomation();
-
-        const nameInput = document.getElementById("studentFullName");
-        const courseSelect = document.getElementById("studentCourse");
-        const yearSelect = document.getElementById("studentYearLevel");
-        const sectionInput = document.getElementById("studentSection");
-        const campusInput = document.getElementById("studentCampus");
-        const gwaSelect = document.getElementById("studentTargetGwa");
-        const photoInput = document.getElementById("profilePhotoInput");
-        const removePhotoBtn = document.getElementById("removePhotoBtn");
-        const profileForm = document.getElementById("studentProfileForm");
-        const statusText = document.getElementById("portalStatusText");
-
-        const remToggle = document.getElementById("toggleRemedialAuto");
-        const gradesToggle = document.getElementById("toggleGradesSync");
-        const pomoToggle = document.getElementById("togglePomodoroChime");
-        const tipsToggle = document.getElementById("toggleModuleAiTips");
-        const thresholdSelect = document.getElementById("aiMasteryThreshold");
-        const focusSelect = document.getElementById("aiFocusDuration");
-        const diffModeSelect = document.getElementById("aiDifficultyMode");
-        const resetBtn = document.getElementById("resetPortalDataBtn");
-
-        if (nameInput) nameInput.value = profile.fullName;
-        if (courseSelect) courseSelect.value = profile.course;
-        if (yearSelect) yearSelect.value = profile.yearLevel;
-        if (sectionInput) sectionInput.value = profile.section;
-        if (campusInput) campusInput.value = profile.campus;
-        if (gwaSelect) gwaSelect.value = profile.targetGwa;
-        applyAvatarVisuals(profile.photoDataUrl, profile.fullName);
-
-        if (remToggle) remToggle.checked = Boolean(automation.remedialAuto);
-        if (gradesToggle) gradesToggle.checked = Boolean(automation.gradesSync);
-        if (pomoToggle) pomoToggle.checked = Boolean(automation.pomodoroChime);
-        if (tipsToggle) tipsToggle.checked = Boolean(automation.moduleAiTips);
-        if (thresholdSelect) thresholdSelect.value = String(automation.masteryThreshold || "80");
-        if (focusSelect) focusSelect.value = String(automation.focusDuration || "25");
-        if (diffModeSelect) diffModeSelect.value = String(automation.difficultyMode || "auto");
-
-        if (photoInput) {
-          photoInput.addEventListener("change", function () {
-            const file = photoInput.files && photoInput.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function (evt) {
-              const resultUrl = typeof evt.target?.result === "string" ? evt.target.result : "";
-              if (!resultUrl) return;
-              profile.photoDataUrl = resultUrl;
-              applyAvatarVisuals(profile.photoDataUrl, nameInput ? nameInput.value : profile.fullName);
-              if (statusText) {
-                statusText.textContent = "Picture selected (" + file.name + "). Click \"Save Profile Settings\" to save changes.";
-              }
-            };
-            reader.readAsDataURL(file);
-          });
-        }
-
-        if (removePhotoBtn) {
-          removePhotoBtn.addEventListener("click", function () {
-            profile.photoDataUrl = "";
-            if (photoInput) photoInput.value = "";
-            applyAvatarVisuals("", nameInput ? nameInput.value : profile.fullName);
-            if (statusText) {
-              statusText.textContent = "Profile picture removed. Click \"Save Profile Settings\" to apply.";
-            }
-          });
-        }
-
-        if (profileForm) {
-          profileForm.addEventListener("submit", function (e) {
-            e.preventDefault();
-            profile = {
-              fullName: (nameInput?.value || "Aijane Omac").trim(),
-              course: courseSelect?.value || "BSIT",
-              yearLevel: yearSelect?.value || "1st Year",
-              section: (sectionInput?.value || "IT1R13").trim(),
-              campus: (campusInput?.value || "USTP Cagayan de Oro").trim(),
-              targetGwa: gwaSelect?.value || "1.75 (Academic Scholar)",
-              photoDataUrl: profile.photoDataUrl || ""
-            };
-            saveProfile(profile);
-            applyAvatarVisuals(profile.photoDataUrl, profile.fullName);
-            if (statusText) {
-              statusText.textContent =
-                "Saved: " + profile.fullName + " • " + profile.course + " • " + profile.yearLevel +
-                " (" + profile.section + ") at " + profile.campus + ".";
-            }
-          });
-        }
-
-        function handleAutomationChange() {
-          automation = {
-            remedialAuto: Boolean(remToggle?.checked),
-            gradesSync: Boolean(gradesToggle?.checked),
-            pomodoroChime: Boolean(pomoToggle?.checked),
-            moduleAiTips: Boolean(tipsToggle?.checked),
-            masteryThreshold: thresholdSelect?.value || "80",
-            focusDuration: focusSelect?.value || "25",
-            difficultyMode: diffModeSelect?.value || "auto"
-          };
-          saveAutomation(automation);
-          if (statusText) {
-            statusText.textContent =
-              "Saved AI Automation: Target " + automation.masteryThreshold + "% mastery • " +
-              automation.focusDuration + "-min focus blocks • Mode: " + automation.difficultyMode + ".";
-          }
-        }
-
-        [remToggle, gradesToggle, pomoToggle, tipsToggle, thresholdSelect, focusSelect, diffModeSelect].forEach(function (el) {
-          if (el) el.addEventListener("change", handleAutomationChange);
-        });
-
-        if (resetBtn) {
-          resetBtn.addEventListener("click", function () {
-            localStorage.removeItem(PROFILE_STORAGE_KEY);
-            localStorage.removeItem(AUTOMATION_STORAGE_KEY);
-            localStorage.removeItem("edupulse_14courses_modules_v8");
-            localStorage.removeItem("edupulse_grades_standing_v1");
-            localStorage.removeItem("edupulse_schedule_tasks_v1");
-
-            profile = Object.assign({}, defaultProfile);
-            automation = Object.assign({}, defaultAutomation);
-
-            if (nameInput) nameInput.value = profile.fullName;
-            if (courseSelect) courseSelect.value = profile.course;
-            if (yearSelect) yearSelect.value = profile.yearLevel;
-            if (sectionInput) sectionInput.value = profile.section;
-            if (campusInput) campusInput.value = profile.campus;
-            if (gwaSelect) gwaSelect.value = profile.targetGwa;
-            if (photoInput) photoInput.value = "";
-            applyAvatarVisuals("", profile.fullName);
-
-            if (remToggle) remToggle.checked = automation.remedialAuto;
-            if (gradesToggle) gradesToggle.checked = automation.gradesSync;
-            if (pomoToggle) pomoToggle.checked = automation.pomodoroChime;
-            if (tipsToggle) tipsToggle.checked = automation.moduleAiTips;
-            if (thresholdSelect) thresholdSelect.value = automation.masteryThreshold;
-            if (focusSelect) focusSelect.value = automation.focusDuration;
-            if (diffModeSelect) diffModeSelect.value = automation.difficultyMode;
-
-            if (statusText) {
-              statusText.textContent = "Reset complete: Default profile and portal settings restored.";
-            }
-          });
-        }
-      });
-    })();
-  </script>
+  <script src="../assets/js/app.js"></script>
 </body>
 </html>

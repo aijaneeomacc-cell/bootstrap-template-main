@@ -25,7 +25,7 @@
 
                     <!-- Logo & Header -->
                     <div class="text-center mb-3">
-                        <img src="../assets/images/edupulse.jpg.jpg" alt="EduPulse AI Logo" style="width: 80px; height: auto;" class="mb-1">
+                        <img src="../assets/images/logo.jpg.png" alt="EduPulse AI Logo" style="width: 80px; height: auto;" class="mb-1">
                         <h4 class="fw-bold ustp-navy-text mb-0" style="font-size: 1.1rem;">EduPulse AI</h4>
                     </div>
 
@@ -141,7 +141,7 @@
         </div>
     </div>
 
-    <!-- Forgot Password Modal -->
+    <!-- Forgot Password Modal  -->
     <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0 shadow-lg" style="border-radius: 16px;">
@@ -165,43 +165,6 @@
 
     <!-- Bootstrap JS Bundle (Importante para mogana ang Forgot Password Modal!) -->
     <script src="../assets/js/bootstrap.bundle.min.js"></script>
-
-    <!-- Role Switch Script -->
-    <script>
-        function setRole(role) {
-            const studentBtn = document.getElementById('studentBtn');
-            const instructorBtn = document.getElementById('instructorBtn');
-            const portalBadge = document.getElementById('portalBadge');
-            const emailInput = document.getElementById('emailInput');
-            const studentFields = document.getElementById('studentFields');
-            const instructorFields = document.getElementById('instructorFields');
-            
-            if (role === 'student') {
-                studentBtn.classList.add('text-white', 'active');
-                studentBtn.style.backgroundColor = '#101838';
-                studentBtn.classList.remove('text-muted');
-                
-                instructorBtn.classList.remove('text-white', 'active');
-                instructorBtn.style.backgroundColor = 'transparent';
-                instructorBtn.classList.add('text-muted');
-
-                emailInput.placeholder = 'student@ustp.edu.ph';
-                studentFields.style.display = 'block';
-                instructorFields.style.display = 'none';
-            } else {
-                instructorBtn.classList.add('text-white', 'active');
-                instructorBtn.style.backgroundColor = '#101838';
-                instructorBtn.classList.remove('text-muted');
-                
-                studentBtn.classList.remove('text-white', 'active');
-                studentBtn.style.backgroundColor = 'transparent';
-                studentBtn.classList.add('text-muted');
-
-                emailInput.placeholder = 'instructor@ustp.edu.ph';
-                studentFields.style.display = 'none';
-                instructorFields.style.display = 'block';
-            }
-        }
-    </script>
+   <script src="../assets/js/app.js"></script>
 </body>
 </html>

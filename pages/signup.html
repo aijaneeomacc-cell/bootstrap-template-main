@@ -3,107 +3,109 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EduPulse AI | Student Registration</title>
+  <title>EduPulse AI | Registration</title>
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
   <link href="../assets/css/bootstrap-icons.min.css" rel="stylesheet">
   <link href="../assets/css/style.css" rel="stylesheet">
-  
 </head>
-<body class="signup-page">
+<body style="background-color: #101838; min-height: 100vh;" class="d-flex align-items-center justify-content-center py-3 px-3">
 
-  <div class="card split-login-card">
-    <div class="row g-0">
-      
-      <!-- LEFT SIDE: Chibi & Logo Image -->
-      <div class="col-lg-5 d-none d-lg-block">
-<div class="auth-image signup h-100"></div>      
-</div>
+  <div class="card border-0 shadow-lg rounded-4 position-relative w-100" style="max-width: 500px; background-color: #ffffff;">
+    <!-- Close / Back to Home Button -->
+    <a href="../index.html" class="btn btn-sm rounded-circle d-flex align-items-center justify-content-center position-absolute text-white text-decoration-none" style="width: 32px; height: 32px; background-color: #101838; top: 18px; right: 18px;" title="Back to Home">
+      &times;
+    </a>
 
-      <!-- RIGHT SIDE: Registration Form -->
-      <div class="col-lg-7 p-4 d-flex flex-column justify-content-center">
-        
-        <!-- Header & Logo -->
-        <div class="d-flex align-items-center justify-content-between mb-2">
-          <div class="d-flex align-items-center gap-2">
-            <img src="../assets/images/ustp.png" alt="USTP Logo" style="height: 30px;" onerror="this.style.display='none'">
-            <span class="fw-bold ustp-navy" style="font-size: 1.1rem;">EduPulse AI</span>
-          </div>
-          <a href="../index.html" class="text-muted text-decoration-none" style="font-size: 0.85rem;">
-            <i class="bi bi-arrow-left"></i> Home
-          </a>
-        </div>
-
-        <h4 class="fw-bold ustp-navy mb-1" style="font-size: 1.3rem;">Create Student Account</h4>
-        <p class="text-muted mb-3" style="font-size: 0.85rem;">Fill in your USTP details below to register.</p>
-
-        <form action="login.html" method="GET">
-          
-          <!-- Full Name & Student ID -->
-          <div class="row g-2 mb-2">
-            <div class="col-md-7">
-              <label class="form-label fw-semibold ustp-navy small mb-1">Full Name</label>
-              <input type="text" class="form-control form-control-sm py-2" placeholder="Aijane Omac" required>
-            </div>
-            <div class="col-md-5">
-              <label class="form-label fw-semibold ustp-navy small mb-1">Student ID Number</label>
-              <input type="text" class="form-control form-control-sm py-2" placeholder="2026030326" required>
-            </div>
-          </div>
-
-          <!-- Email -->
-          <div class="mb-2">
-            <label class="form-label fw-semibold ustp-navy small mb-1">USTP Email Address</label>
-            <input type="email" class="form-control form-control-sm py-2" placeholder="student@ustp.edu.ph" required>
-          </div>
-
-          <!-- Degree Program & Year Level -->
-          <div class="row g-2 mb-2">
-            <div class="col-md-8">
-              <label class="form-label fw-semibold ustp-navy small mb-1">Degree Program / Course</label>
-              <select class="form-select form-select-sm py-2" required>
-                <option value="" selected disabled>Select Course...</option>
-                <option>BS Information Technology</option>
-                <option>BS Computer Science</option>
-                <option>BS Data Science</option>
-                <option>BS Technology Communication Management</option>
-                <option>BS Electronics Engineering</option>
-              </select>
-            </div>
-            <div class="col-md-4">
-              <label class="form-label fw-semibold ustp-navy small mb-1">Year Level</label>
-              <select class="form-select form-select-sm py-2" required>
-                <option value="" selected disabled>Year...</option>
-                <option>1st Year</option>
-                <option>2nd Year</option>
-                <option>3rd Year</option>
-                <option>4th Year</option>
-                <option>5th Year</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Password -->
-          <div class="mb-3">
-            <label class="form-label fw-semibold ustp-navy small mb-1">Create Password</label>
-            <input type="password" class="form-control form-control-sm py-2" placeholder="Create a strong password" required>
-          </div>
-
-          <!-- Submit Button -->
-          <button type="submit" class="btn btn-ustp-gold w-100 py-2 mb-2">
-            Create Account
-          </button>
-
-          <p class="text-center text-muted mb-0" style="font-size: 0.85rem;">
-            Already have an account? <a href="login.html" class="fw-bold ustp-navy text-decoration-none">Login</a>
-          </p>
-
-        </form>
+    <div class="card-body px-4 py-4">
+      <!-- Centered Logo & Brand -->
+      <div class="text-center mb-3">
+        <img src="../assets/images/logo.jpg.png" alt="EduPulse AI Logo" class="mx-auto d-block mb-1" style="height: 44px; width: auto; object-fit: contain;">
+        <h5 class="fw-bold mb-0" style="color: #101838;">EduPulse AI</h5>
       </div>
 
+      <!-- Role Toggle: Student / Instructor -->
+      <div class="p-1 rounded-3 border bg-light d-flex mb-3" role="group" aria-label="Account Role">
+        <button type="button" class="btn btn-sm fw-bold py-2 w-50 rounded-2 border-0" id="btnRoleStudent" style="background-color: #101838; color: #ffffff;">
+          <i class="bi bi-mortarboard-fill me-1"></i> Student
+        </button>
+        <button type="button" class="btn btn-sm fw-bold py-2 w-50 rounded-2 border-0" id="btnRoleInstructor" style="background-color: transparent; color: #495057;">
+          <i class="bi bi-person-badge-fill me-1"></i> Instructor
+        </button>
+      </div>
+
+      <!-- Registration Form -->
+      <form action="login.html" method="GET">
+        <!-- Full Name & ID Number -->
+        <div class="row g-2 mb-3">
+          <div class="col-md-7">
+            <label class="form-label fw-bold small mb-1" style="color: #101838;">Full Name</label>
+            <input type="text" class="form-control py-2" placeholder="Aijane Omac" required>
+          </div>
+          <div class="col-md-5">
+            <label id="idLabel" class="form-label fw-bold small mb-1" style="color: #101838;">Student ID Number</label>
+            <input id="idInput" type="text" class="form-control py-2" placeholder="2026030326" required>
+          </div>
+        </div>
+
+        <!-- USTP Email Address -->
+        <div class="mb-3">
+          <label class="form-label fw-bold small mb-1" style="color: #101838;">USTP Email Address</label>
+          <div class="input-group">
+            <span class="input-group-text bg-light text-muted"><i class="bi bi-envelope"></i></span>
+            <input id="emailInput" type="email" class="form-control py-2" placeholder="student@ustp.edu.ph" required>
+          </div>
+        </div>
+
+        <!-- Degree Program / Department & Year Level -->
+        <div class="row g-2 mb-3">
+          <div id="deptCol" class="col-md-8">
+            <label id="deptLabel" class="form-label fw-bold small mb-1" style="color: #101838;">Degree Program / Course</label>
+            <select id="deptSelect" class="form-select py-2" required>
+              <option value="" selected disabled>Select USTP Course</option>
+              <option>BS Information Technology</option>
+              <option>BS Computer Science</option>
+              <option>BS Data Science</option>
+              <option>BS Technology Communication Management</option>
+              <option>BS Electronics Engineering</option>
+            </select>
+          </div>
+          <div id="yearCol" class="col-md-4">
+            <label class="form-label fw-bold small mb-1" style="color: #101838;">Year Level</label>
+            <select id="yearSelect" class="form-select py-2" required>
+              <option value="" selected disabled>Year...</option>
+              <option>1st Year</option>
+              <option>2nd Year</option>
+              <option>3rd Year</option>
+              <option>4th Year</option>
+              <option>5th Year</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Create Password -->
+        <div class="mb-3">
+          <label class="form-label fw-bold small mb-1" style="color: #101838;">Create Password</label>
+          <div class="input-group">
+            <span class="input-group-text bg-light text-muted"><i class="bi bi-lock"></i></span>
+            <input type="password" class="form-control py-2" placeholder="Create a strong password" required>
+          </div>
+        </div>
+
+        <!-- Gold Submit Button -->
+        <button type="submit" class="btn w-100 py-2 fw-bold text-white rounded-3 mb-3" style="background-color: #f39c12;">
+          Create Account <i class="bi bi-person-plus ms-1"></i>
+        </button>
+
+        <!-- Footer Link -->
+        <p class="text-center small text-muted mb-0">
+          Already have an account? <a href="login.html" class="fw-bold text-decoration-none" style="color: #f39c12;">Login</a>
+        </p>
+      </form>
     </div>
   </div>
 
   <script src="../assets/js/bootstrap.bundle.min.js"></script>
+ <script src="../assets/js/app.js"></script>
 </body>
 </html>
